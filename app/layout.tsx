@@ -10,17 +10,34 @@ const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400"
 // Montserrat is kept only for the TANFEEZ wordmark, to match the logo lettering.
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["800", "900"], variable: "--font-montserrat", display: "swap" });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://tanfeez.me"),
-  title: {
-    default: "TANFEEZ: Bespoke Furniture & Fit-out, Made in Dubai",
-    template: "%s · TANFEEZ",
-  },
-  description:
-    "Sofas, beds, media walls and joinery made to order in our Dubai workshop, and turnkey fit-out for retail, hospitality and homes across the UAE.",
-  icons: { icon: "/brand/favicon.svg" },
-  openGraph: { type: "website", siteName: "TANFEEZ", images: ["/images/craft/gloves-wide.jpg"] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const ar = lang === "ar";
+  const google = process.env.GOOGLE_SITE_VERIFICATION;
+  const bing = process.env.BING_SITE_VERIFICATION;
+  return {
+    metadataBase: new URL("https://tanfeez.me"),
+    applicationName: "TANFEEZ",
+    title: {
+      default: ar ? "أثاث حسب الطلب في دبي من مصنعنا | تنفيذ TANFEEZ" : "Custom Furniture in Dubai, Made in Our Factory | TANFEEZ",
+      template: ar ? "%s | تنفيذ TANFEEZ" : "%s | TANFEEZ",
+    },
+    description: ar
+      ? "كنب وأسرّة وجدران تلفزيون وخزائن وطاولات تُصنع حسب الطلب في مصنعنا في دبي. توصيل وتركيب مجاني في الإمارات للطلبات فوق 5,000 درهم."
+      : "Sofas, beds, TV walls, wardrobes and tables made to order in our Dubai factory, plus turnkey fit-out across the UAE. Free delivery and installation over AED 5,000.",
+    icons: { icon: "/brand/favicon.svg", apple: "/brand/logo-full.png" },
+    openGraph: {
+      type: "website",
+      siteName: "TANFEEZ",
+      locale: ar ? "ar_AE" : "en_AE",
+      images: [{ url: "/images/lifestyle/hero.jpg", alt: ar ? "أثاث تنفيذ المصنوع في دبي" : "TANFEEZ furniture, made in Dubai" }],
+    },
+    twitter: { card: "summary_large_image" },
+    formatDetection: { telephone: false },
+    other: { "geo.region": "AE-DU", "geo.placename": "Dubai" },
+    ...(google || bing ? { verification: { ...(google ? { google } : {}), ...(bing ? { other: { "msvalidate.01": bing } } : {}) } } : {}),
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 

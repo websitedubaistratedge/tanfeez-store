@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryHref } from "@/lib/seo-content";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
@@ -105,7 +106,7 @@ const SUB_FOR: Record<string, SubId> = { "/shop": "shop", "/shop?c=living": "liv
 const SUBMENUS: Record<SubId, { title: NavLink; links: NavLink[]; all: NavLink }> = {
   shop: {
     title: { href: "/shop", en: "Shop all", ar: "تسوّق الكل" },
-    links: CATS.map((c) => ({ href: `/shop?c=${c.slug}`, en: c.en, ar: c.ar })),
+    links: CATS.map((c) => ({ href: categoryHref(c.slug), en: c.en, ar: c.ar })),
     all: { href: "/shop", en: "View all furniture", ar: "عرض كل الأثاث" },
   },
   living: {
@@ -129,6 +130,12 @@ export function LangToggle({ className }: { className?: string }) {
       onClick={() =>
         start(async () => {
           await setLang(lang === "en" ? "ar" : "en");
+          // An address with ?lang= (from search results) would keep the old language: drop it.
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("lang")) {
+            url.searchParams.delete("lang");
+            router.replace(url.pathname + url.search + url.hash, { scroll: false });
+          }
           router.refresh();
         })
       }

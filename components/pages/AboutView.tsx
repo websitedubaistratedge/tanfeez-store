@@ -82,8 +82,62 @@ export function AboutView({ projectCount }: { projectCount: number }) {
         </div>
       </section>
 
+      <AtAGlance />
       <Heritage projectCount={projectCount} />
       <HelpCTA />
     </>
+  );
+}
+
+/** Plain facts in one place: what people (and AI assistants) look for when they compare makers. */
+const FACTS = {
+  en: {
+    title: "TANFEEZ at a glance",
+    rows: [
+      ["Company", "TANFEEZ Aamal Technical Contracting LLC, founded in Dubai in 2021"],
+      ["What we make", "Sofas, armchairs, beds, TV and media walls, fitted wardrobes, tables, vanities, stairs, doors and joinery, plus turnkey fit-out for shops, restaurants, hotels and offices"],
+      ["Where", "Our own factory in Dubai Investment Park 2, Dubai"],
+      ["Lead time", "Most sofas, beds and tables in 7–21 days; wardrobes and media walls 3–5 weeks after measuring"],
+      ["Delivery", "Delivered and installed by our own team in all seven emirates, free over AED {free}"],
+      ["Payment", "Cash on delivery, bank transfer, or interest-free with Tabby (4 payments) or Tamara (3)"],
+      ["Warranty", "5 years on upholstered frames, 12 months on other manufacturing defects"],
+      ["Clients", "Galeries Lafayette, VOX Cinemas, Harvey Nichols, Corneliani and more"],
+    ],
+  },
+  ar: {
+    title: "تنفيذ في سطور",
+    rows: [
+      ["الشركة", "تنفيذ لأعمال المقاولات الفنية ش.ذ.م.م، تأسست في دبي عام 2021"],
+      ["ما نصنعه", "الكنب والكراسي والأسرّة وجدران التلفزيون والخزائن المدمجة والطاولات والتسريحات والسلالم والأبواب والنجارة، إلى جانب التشطيبات المتكاملة للمحلات والمطاعم والفنادق والمكاتب"],
+      ["أين", "في مصنعنا في مجمع دبي للاستثمار 2، دبي"],
+      ["مدة التنفيذ", "معظم الكنب والأسرّة والطاولات خلال 7–21 يوماً، والخزائن وجدران التلفزيون خلال 3–5 أسابيع بعد القياس"],
+      ["التوصيل", "يوصله فريقنا ويركّبه في الإمارات السبع، ومجاناً فوق {free} درهم"],
+      ["الدفع", "نقداً عند الاستلام أو تحويل بنكي أو بدون فوائد مع تابي (4 دفعات) أو تمارا (3 دفعات)"],
+      ["الضمان", "5 سنوات على هياكل الأثاث المنجّد و12 شهراً على عيوب التصنيع الأخرى"],
+      ["العملاء", "غاليري لافاييت وفوكس سينما وهارفي نيكولز وكورنلياني وغيرهم"],
+    ],
+  },
+} as const;
+
+function AtAGlance() {
+  const { lang, settings } = useSite();
+  const f = FACTS[lang];
+  const free = (settings.freeDeliveryOver || 5000).toLocaleString("en-US");
+  return (
+    <section className="border-t border-line py-14 md:py-24">
+      <div className="mx-auto grid max-w-[1100px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_2fr]">
+        <h2 className="font-display text-[clamp(1.22rem,2.18vw,1.77rem)] tracking-[-0.02em]">
+          <SplitLines lines={[f.title]} />
+        </h2>
+        <dl className="border-t border-line">
+          {f.rows.map(([k, v]) => (
+            <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <dt className="text-[0.9rem] text-muted">{k}</dt>
+              <dd className="text-[1rem] leading-relaxed">{v.replace("{free}", free)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }

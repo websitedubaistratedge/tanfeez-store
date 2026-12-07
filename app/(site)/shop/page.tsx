@@ -2,13 +2,33 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { BUSINESS_CATEGORIES, getHomeCategories, getHomeProducts } from "@/lib/data";
 import { ShopView } from "@/components/shop/ShopView";
+import { pageMeta } from "@/lib/seo";
+import { landingFor } from "@/lib/seo-content";
 
-export const metadata: Metadata = {
-  title: "Shop bespoke furniture",
-  description: "Sofas, beds, media walls, wardrobes and joinery made in the TANFEEZ Dubai workshop. Delivered and installed across the UAE.",
-};
+type Search = { c?: string; q?: string; w?: string };
 
-export default async function ShopPage({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; w?: string }> }) {
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
+  const { c, q, w } = await searchParams;
+  const landing = c ? landingFor(c) : undefined;
+  const meta = await pageMeta({
+    path: "/shop",
+    title: { en: "Shop Furniture in Dubai: Sofas, Beds, TV Walls & More", ar: "تسوّق الأثاث في دبي: كنب وأسرّة وجدران تلفزيون والمزيد" },
+    description: {
+      en: "Shop sofas, beds, TV walls, wardrobes, tables and armchairs made to order in our Dubai factory. Delivered and installed across the UAE, free over AED 5,000.",
+      ar: "تسوّق الكنب والأسرّة وجدران التلفزيون والخزائن والطاولات والكراسي المصنوعة حسب الطلب في مصنعنا في دبي، مع التوصيل والتركيب في الإمارات ومجاناً فوق 5,000 درهم.",
+    },
+    // Searches and the wishlist are for visitors, not for search results.
+    noindex: !!q || w === "1",
+  });
+  // A filtered shop is the same list as its category page: point search engines there.
+  if (landing && !q && w !== "1") {
+    const page = await pageMeta({ path: `/furniture/${landing.slug}`, title: landing.title, description: landing.description });
+    return { ...meta, title: page.title, description: page.description, alternates: page.alternates };
+  }
+  return meta;
+}
+
+export default async function ShopPage({ searchParams }: { searchParams: Promise<Search> }) {
   const { c, q, w } = await searchParams;
   // Retail and commercial pieces live under For business.
   if (c && BUSINESS_CATEGORIES.has(c)) redirect("/business#pieces");

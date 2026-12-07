@@ -12,14 +12,18 @@ import { INTRO_SCRIPT, Preloader } from "@/components/site/Preloader";
 import { getLang } from "@/lib/lang";
 import { getPublicSettings } from "@/lib/data";
 import { accountInfo, currentCustomer } from "@/lib/customers";
+import { readDB } from "@/lib/db";
+import { siteGraph } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
-  const [settings, me] = await Promise.all([getPublicSettings(lang), currentCustomer()]);
+  const [settings, me, db] = await Promise.all([getPublicSettings(lang), currentCustomer(), readDB()]);
   return (
     <SiteProvider lang={lang} settings={settings} account={me && accountInfo(me)}>
+      <JsonLd data={siteGraph(db.settings, lang, settings.payments)} />
       <Preloader />
       <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <SmoothScroll />

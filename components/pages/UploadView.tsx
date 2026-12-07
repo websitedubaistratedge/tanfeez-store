@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { FaqList } from "@/components/seo/FaqList";
+import { UPLOAD_FAQ } from "@/lib/seo-content";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, useAnimate } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
@@ -16,7 +18,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { EMIRATES, emirateName } from "@/lib/i18n";
 import { submitPhoto } from "@/lib/actions";
 import { shrinkImages } from "@/lib/resize-image";
-import type { Product } from "@/lib/types";
+import type { Lang, Product } from "@/lib/types";
 
 /**
  * "Upload your image": a customer sends a photo of a piece they love (Pinterest, Instagram,
@@ -104,12 +106,6 @@ const COPY = {
     oursTitle: "Made to order in Dubai",
     shopAll: "Shop all furniture",
     faqTitle: "Good to know",
-    faq: [
-      ["Can you really make any piece?", "Most sofas, armchairs, beds, TV walls, wardrobes, tables and joinery, yes. If something in your photo can’t be made exactly as shown, we tell you straight away and suggest the closest option."],
-      ["How much will it cost?", "It depends on the size and the materials. We reply with a clear price for your piece, and you can pay in 4 with Tabby or in 3 with Tamara, interest-free."],
-      ["How long does it take?", "Most sofas, beds and tables are ready in 7–21 days; wardrobes and media walls take 3–5 weeks after we measure. Everything is made here, so there is no shipping from abroad."],
-      ["Do I have to order?", "No. The reply and the price are free, with no obligation. We only use your photo to answer you."],
-    ],
   },
   ar: {
     eyebrow: "أعجبتك قطعة على Pinterest؟",
@@ -177,12 +173,6 @@ const COPY = {
     oursTitle: "تُصنع حسب الطلب في دبي",
     shopAll: "تسوّق كل الأثاث",
     faqTitle: "معلومات مفيدة",
-    faq: [
-      ["هل يمكنكم صنع أي قطعة فعلاً؟", "معظم الكنب والكراسي والأسرّة وجدران التلفاز والخزائن والطاولات وأعمال النجارة، نعم. وإن تعذّر صنع شيء في صورتك كما هو تماماً، نخبرك فوراً ونقترح أقرب خيار."],
-      ["كم ستكلف؟", "يعتمد السعر على المقاس والخامات. نرسل لك سعراً واضحاً لقطعتك، ويمكنك الدفع على 4 دفعات مع تابي أو 3 دفعات مع تمارا، بدون فوائد."],
-      ["كم تستغرق؟", "معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفاز خلال 3–5 أسابيع بعد أخذ القياسات. كل شيء يُصنع هنا، فلا شحن من الخارج."],
-      ["هل يجب أن أطلب؟", "لا. الرد والسعر مجانيان ودون أي التزام. نستخدم صورتك فقط للرد عليك."],
-    ],
   },
 } as const;
 
@@ -587,7 +577,7 @@ export function UploadView({ products }: { products: Product[] }) {
 
       <HowItWorks c={c} free={settings.freeDeliveryOver} />
       {products.length > 0 && <Ours c={c} products={products} />}
-      <PhotoFaq c={c} />
+      <PhotoFaq c={c} lang={lang} />
     </MotionConfig>
   );
 }
@@ -962,36 +952,6 @@ function Ours({ c, products }: { c: Copy; products: Product[] }) {
   );
 }
 
-function PhotoFaq({ c }: { c: Copy }) {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <section className="border-t border-line py-12 md:py-24">
-      <div className="mx-auto grid max-w-[1100px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_2fr]">
-        <h2 className="font-display text-[clamp(1.22rem,2.18vw,1.77rem)] tracking-[-0.02em]">{c.faqTitle}</h2>
-        <ul className="border-t border-line">
-          {c.faq.map(([q, a], i) => (
-            <li key={q} className="border-b border-line">
-              <button type="button" onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-5 text-start text-[1.02rem] font-medium" aria-expanded={open === i}>
-                {q}
-                <Plus className={clsx("h-5 w-5 shrink-0 stroke-[1.5] transition-transform duration-500", open === i && "rotate-45")} />
-              </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className="overflow-hidden"
-                  >
-                    <p className="max-w-2xl pb-6 font-serif text-[1.1rem] leading-relaxed text-ink-2">{a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+function PhotoFaq({ c, lang }: { c: Copy; lang: Lang }) {
+  return <FaqList title={c.faqTitle} faq={UPLOAD_FAQ} lang={lang} />;
 }

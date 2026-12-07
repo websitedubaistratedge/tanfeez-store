@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryHref } from "@/lib/seo-content";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { usePathname } from "next/navigation";
@@ -71,7 +72,7 @@ export function Footer() {
               <h4 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted">{t("footer.shop")}</h4>
               <ul className="space-y-3 text-[0.95rem]">
                 {shop.map(([slug, en, a]) => (
-                  <li key={slug}><Link href={`/shop?c=${slug}`} className="link-u">{ar ? a : en}</Link></li>
+                  <li key={slug}><Link href={categoryHref(slug)} className="link-u">{ar ? a : en}</Link></li>
                 ))}
               </ul>
             </div>

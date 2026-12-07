@@ -146,12 +146,9 @@ export function ShopView({
       {isRoom(cat) && (
         <Group title={ar ? "الفئة" : "Category"}>
           <Row on onClick={() => selectCat(cat)}>{ar ? `كل ${ROOMS[cat].ar}` : `All ${ROOMS[cat].en.toLowerCase()}`}</Row>
-          {ROOMS[cat].links.map((l) => {
-            const slug = new URLSearchParams(l.href.split("?")[1]).get("c") ?? "";
-            return (
-              <Row key={l.href} on={false} onClick={() => selectCat(slug)}>{ar ? l.ar : l.en}</Row>
-            );
-          })}
+          {ROOMS[cat].links.map((l) => (
+            <Row key={l.c} on={false} onClick={() => selectCat(l.c)}>{ar ? l.ar : l.en}</Row>
+          ))}
         </Group>
       )}
       {settings.showPrices && (

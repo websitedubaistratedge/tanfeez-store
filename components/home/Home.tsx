@@ -1,6 +1,8 @@
 "use client";
 
+import { HOME_FAQ, categoryHref } from "@/lib/seo-content";
 import Image from "next/image";
+import { FaqList } from "@/components/seo/FaqList";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -146,7 +148,7 @@ export function Hero({ image, look }: { image: string; look?: Product }) {
       <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1440px] flex-col px-5 pb-6 text-ink lg:relative lg:inset-auto lg:h-full lg:justify-center lg:px-10 lg:py-0">
         <p className="fade-up mb-3 flex lg:mb-4 items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-ink/60" style={{ animationDelay: "0.15s" }}>
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          {lang === "ar" ? "تنفيذ · منذ 2021" : "TANFEEZ · Est. 2021"}
+          {lang === "ar" ? "أثاث حسب الطلب · صُنع في دبي منذ 2021" : "Custom furniture · Made in Dubai since 2021"}
         </p>
         <p className="font-serif text-[1.35rem] leading-tight text-ink-2 lg:text-[2rem]">
           <WordsRise text={t("v2.heroSerif")} delay={0.3} />
@@ -244,7 +246,7 @@ function Rail({ children, className, itemClass }: { children: React.ReactNode[];
 function CategoryTile({ c, cover, count, big = false, priority = false }: { c: Category; cover: string; count: number; big?: boolean; priority?: boolean }) {
   const { lang } = useSite();
   return (
-    <Link href={`/shop?c=${c.slug}`} className="group relative block h-full overflow-hidden bg-plate">
+    <Link href={categoryHref(c.slug)} className="group relative block h-full overflow-hidden bg-plate">
       <div className="absolute inset-0 transition-transform duration-[1800ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]">
         <Image src={cover} alt={tx(c.name, lang)} fill priority={priority} sizes={big ? "(min-width:1024px) 50vw, 90vw" : "(min-width:1024px) 25vw, 70vw"} className="object-cover" />
       </div>
@@ -269,7 +271,7 @@ export function QuickShop({ categories, covers }: { categories: Category[]; cove
   const ar = lang === "ar";
   const items = [
     { href: "/shop", label: ar ? "الكل" : "Shop all", img: "/images/lifestyle/hero.jpg" },
-    ...categories.map((c) => ({ href: `/shop?c=${c.slug}`, label: CATEGORY_SHORT[c.slug]?.[ar ? 1 : 0] ?? tx(c.name, lang), img: covers[c.slug] ?? c.image })),
+    ...categories.map((c) => ({ href: categoryHref(c.slug), label: CATEGORY_SHORT[c.slug]?.[ar ? 1 : 0] ?? tx(c.name, lang), img: covers[c.slug] ?? c.image })),
     { href: "/inspiration", label: ar ? "إلهام" : "Rooms", img: "/images/lifestyle/look-emerald.jpg" },
   ];
   return (
@@ -819,46 +821,7 @@ export function Heritage({ projectCount }: { projectCount: number }) {
 }
 
 /* ───────────────────────── FAQ ───────────────────────── */
-const FAQ = {
-  en: [
-    ["How long does delivery take?", "Most sofas, beds and tables are ready in 7–21 days; wardrobes and media walls take 3–5 weeks after we measure."],
-    ["Which colours and fabrics can I order?", "Each piece shows the fabrics and colours it comes in. For anything else, tap “Need a different size or fabric?” on the product and we’ll quote it."],
-    ["Do you deliver across the UAE?", "Yes, our own team delivers and installs in all seven emirates, free on orders over AED 5,000."],
-    ["How can I pay?", "Tabby (4 payments) or Tamara (3), interest-free, card, cash on delivery or bank transfer."],
-  ],
-  ar: [
-    ["كم يستغرق التوصيل؟", "معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفاز خلال 3–5 أسابيع بعد أخذ القياسات."],
-    ["ما الألوان والأقمشة المتوفرة؟", "تعرض كل قطعة الأقمشة والألوان المتوفرة لها. لغير ذلك، اضغط «تحتاج مقاساً أو قماشاً مختلفاً؟» في صفحة المنتج وسنرسل لك عرض سعر."],
-    ["هل توصلون لجميع الإمارات؟", "نعم، فريقنا يوصل ويركّب في الإمارات السبع، ومجاناً للطلبات فوق 5,000 درهم."],
-    ["ما طرق الدفع؟", "تابي (4 دفعات) أو تمارا (3 دفعات) بدون فوائد، أو بالبطاقة، أو نقداً عند الاستلام، أو بالتحويل البنكي."],
-  ],
-};
-
 export function Faq() {
   const { t, lang } = useSite();
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <section className="border-t border-line py-12 md:py-24">
-      <div className="mx-auto grid max-w-[1100px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_2fr]">
-        <h2 className="font-display text-[clamp(1.22rem,2.18vw,1.77rem)] font-semibold tracking-[-0.02em]">{t("v2.faqTitle")}</h2>
-        <ul className="border-t border-line">
-          {FAQ[lang].map(([q, a], i) => (
-            <li key={i} className="border-b border-line">
-              <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-5 text-start text-[1.02rem] font-medium" aria-expanded={open === i}>
-                {q}
-                <Plus className={clsx("h-5 w-5 shrink-0 stroke-[1.5] transition-transform duration-500", open === i && "rotate-45")} />
-              </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }} className="overflow-hidden">
-                    <p className="max-w-2xl pb-6 font-serif text-[1.1rem] leading-relaxed text-ink-2">{a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <FaqList title={t("v2.faqTitle")} faq={HOME_FAQ} lang={lang} />;
 }

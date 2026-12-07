@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryHref } from "@/lib/seo-content";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
@@ -138,7 +139,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
           <span>/</span>
           {category && p.category !== "commercial" && (
             <>
-              <Link href={`/shop?c=${category.slug}`} className="hover:text-ink">{tx(category.name, lang)}</Link>
+              <Link href={categoryHref(category.slug)} className="hover:text-ink">{tx(category.name, lang)}</Link>
               <span>/</span>
             </>
           )}
@@ -401,7 +402,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
           <div className="mx-auto max-w-[1440px] px-4 md:px-10">
             <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
               <h2 className="font-display text-[clamp(1.09rem,1.77vw,1.5rem)] font-semibold tracking-[-0.02em]">{t("shop.related")}</h2>
-              <ArrowLink href={`/shop?c=${p.category}`}>{t("common.viewAll")}</ArrowLink>
+              <ArrowLink href={categoryHref(p.category)}>{t("common.viewAll")}</ArrowLink>
             </div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-7 md:gap-x-2 md:gap-y-10 lg:grid-cols-4">
               {related.map((r, i) => (

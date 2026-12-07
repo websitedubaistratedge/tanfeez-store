@@ -4,6 +4,22 @@ import { getLang } from "@/lib/lang";
 import { hasImage } from "@/lib/assets";
 import { resolveLooks } from "@/lib/looks";
 import { ShopTheLook } from "@/components/home/ShopTheLook";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { faqPage } from "@/lib/schema";
+import { HOME_FAQ } from "@/lib/seo-content";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMeta({
+    path: "/",
+    absoluteTitle: true,
+    title: { en: "Custom Furniture in Dubai, Made in Our Factory | TANFEEZ", ar: "أثاث حسب الطلب في دبي من مصنعنا | تنفيذ TANFEEZ" },
+    description: {
+      en: "Sofas, beds, TV walls, wardrobes and tables made to order in our Dubai factory. Free UAE delivery and installation over AED 5,000. Pay in 4 with Tabby.",
+      ar: "كنب وأسرّة وجدران تلفزيون وخزائن وطاولات تُصنع حسب الطلب في مصنعنا في دبي. توصيل وتركيب مجاني في الإمارات فوق 5,000 درهم. قسّطها على 4 مع تابي.",
+    },
+  });
 
 // Prefer AI-regenerated studio / lifestyle imagery when it exists.
 function pick(...candidates: string[]) {
@@ -32,6 +48,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={faqPage(HOME_FAQ, lang, "/")} />
       <Hero image={pick("/images/lifestyle/hero.jpg", "/images/projects/vox-cinema-theatre-1.jpg")} look={bySlug("cloud-curve-sofa")} />
       <QuickShop categories={categories} covers={covers} />
       {/* Phones and tablets get the quick circles above; the full category grid is for desktop. */}
