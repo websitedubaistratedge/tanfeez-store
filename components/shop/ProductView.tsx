@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { Check, Clock, Heart, Minus, Plus, Ruler, ShieldCheck, Truck } from "lucide-react";
+import { Check, Clock, Heart, ImagePlus, Minus, Plus, Ruler, ShieldCheck, Truck } from "lucide-react";
 import clsx from "clsx";
 import { useSite } from "@/components/providers";
 import { useCart, useHydrated, useUI, useWishlist } from "@/lib/store";
@@ -336,6 +336,13 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
               </li>
               <li className="flex items-center gap-3"><Truck className="h-[18px] w-[18px] stroke-[1.5]" />{t("shop.deliveryD")}</li>
               <li className="flex items-center gap-3"><ShieldCheck className="h-[18px] w-[18px] stroke-[1.5]" />{t("shop.warranty")}</li>
+              <li className="flex items-center gap-3">
+                <ImagePlus className="h-[18px] w-[18px] stroke-[1.5]" />
+                <span>
+                  {t("v2.fromPhotoD")}{" "}
+                  <Link href="/upload" className="font-medium underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink">{t("nav.upload")}</Link>
+                </span>
+              </li>
             </ul>
 
             <div className="mt-8 border-t border-line">

@@ -33,6 +33,7 @@ const SERVICE: Record<QuoteRequest["service"], string> = {
   technical: "Technical works",
   custom: "Custom joinery",
   samples: "Fabric samples",
+  photo: "From a photo",
 };
 
 const aed = (n: number) => `AED ${n.toLocaleString("en-US")}`;
@@ -76,12 +77,13 @@ function describe(ev: AlertEvent): Alert {
     case "samples": {
       const r = ev.req;
       const samples = ev.kind === "samples";
+      const photo = r.service === "photo";
       return {
-        title: samples ? `Fabric samples ${r.number}` : `New quote request ${r.number} · ${SERVICE[r.service]}`,
+        title: samples ? `Fabric samples ${r.number}` : photo ? `New photo request ${r.number} · ${r.space}` : `New quote request ${r.number} · ${SERVICE[r.service]}`,
         rows: [
           ["Name", [r.contact.name, r.contact.company].filter(Boolean).join(" · ")],
           ["Phone", r.contact.phone],
-          ...(samples
+          ...(samples || photo
             ? []
             : ([
                 ["Space", [r.space, r.area && `${r.area} m²`].filter(Boolean).join(" · ")],
@@ -90,7 +92,7 @@ function describe(ev: AlertEvent): Alert {
               ] as [string, string][])),
           ["Emirate", r.emirate],
           ...(r.product ? ([["Product", r.product]] as [string, string][]) : []),
-          ...(r.files.length ? ([["Files", `${r.files.length} attached`]] as [string, string][]) : []),
+          ...(r.files.length ? ([[photo ? "Photos" : "Files", `${r.files.length} attached`]] as [string, string][]) : []),
         ].filter(([, v]) => v) as [string, string][],
         note: r.details ? short(r.details, 600) : undefined,
         path: "/admin/requests",
@@ -287,7 +289,7 @@ const recipients = (s: string) => s.split(/[,;\s]+/).map((x) => x.trim()).filter
 
 async function sendOne(ch: Channel, cfg: NotifyConfig, ev: AlertEvent, origin: string) {
   const a = describe(ev);
-  const icon = ICON[ev.kind];
+  const icon = ev.kind === "quote" && ev.req.service === "photo" ? "📷" : ICON[ev.kind];
   if (ch === "telegram") return telegram(cfg.telegram, a, icon, origin);
   if (ch === "whatsapp") return whatsapp(cfg.whatsapp, a, icon, origin);
   const to = recipients(cfg.email.to);

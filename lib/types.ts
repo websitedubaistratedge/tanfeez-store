@@ -153,7 +153,7 @@ export type RequestStatus = "new" | "contacted" | "visit" | "quoted" | "won" | "
 export type QuoteRequest = {
   id: string;
   number: string;
-  service: "fitout" | "furniture" | "technical" | "custom" | "samples";
+  service: "fitout" | "furniture" | "technical" | "custom" | "samples" | "photo";
   space: string;
   area?: string;
   emirate: string;

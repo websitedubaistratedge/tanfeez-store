@@ -203,6 +203,71 @@ export async function submitQuote(fd: FormData): Promise<{ ok: true; number: str
   return { ok: true, number: req.number };
 }
 
+// ───────── Photo designs (/upload) ─────────
+/** "pin.it/abc" or "https://…" → a safe http(s) link, or "" when it isn't one. */
+function cleanLink(v: unknown) {
+  const raw = clean(v, 500).split(/\s+/)[0] ?? "";
+  if (!raw) return "";
+  const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const u = new URL(url);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+export async function submitPhoto(
+  fd: FormData
+): Promise<{ ok: true; number: string } | { ok: false; error: "contact" | "photo" | "upload" }> {
+  const name = clean(fd.get("name"), 120);
+  const phone = clean(fd.get("phone"), 40);
+  if (!name || digits(phone).length < 8) return { ok: false, error: "contact" };
+  const link = cleanLink(fd.get("link"));
+  const photos = fd.getAll("files").filter((f): f is File => f instanceof File && f.size > 0).slice(0, 5);
+  if (!photos.length && !link) return { ok: false, error: "photo" };
+
+  const files: string[] = [];
+  for (const f of photos) {
+    const url = await saveUpload(f);
+    if (url) files.push(url);
+  }
+  // Photos were chosen but none could be stored, and there is no link to go on: let the customer retry.
+  if (photos.length && !files.length && !link) return { ok: false, error: "upload" };
+
+  const piece = clean(fd.get("piece"), 60);
+  const lost = photos.length - files.length;
+  const details = [
+    clean(fd.get("notes"), 2000),
+    link && `Link: ${link}`,
+    lost > 0 && `${lost} photo${lost > 1 ? "s" : ""} could not be saved: ask the customer to send ${lost > 1 ? "them" : "it"} on WhatsApp.`,
+    fd.get("lang") === "ar" && "Reply in Arabic.",
+  ].filter(Boolean).join("\n\n");
+
+  const req = await mutate((db) => {
+    const req: QuoteRequest = {
+      id: uid(),
+      number: `RQ-${db.counters.request++}`,
+      service: "photo",
+      space: piece || "Not sure",
+      emirate: clean(fd.get("emirate"), 40),
+      budget: "",
+      timeline: "",
+      details,
+      files,
+      contact: { name, phone, email: clean(fd.get("email"), 160) },
+      status: "new",
+      notes: [],
+      createdAt: new Date().toISOString(),
+    };
+    db.requests.unshift(req);
+    return req;
+  });
+  revalidatePath("/admin", "layout");
+  await notify({ kind: "quote", req });
+  return { ok: true, number: req.number };
+}
+
 // ───────── Fabric samples ─────────
 export async function requestSamples(input: {
   swatches: string[];

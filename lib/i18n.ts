@@ -11,6 +11,7 @@ const dict = {
     quote: ["Start a project", "ابدأ مشروعك"],
     cart: ["Cart", "السلة"],
     track: ["Track order", "تتبع الطلب"],
+    upload: ["Upload a photo", "ارفع صورة"],
   },
   hero: {
     eyebrow: ["Fit-out · Furniture · Technical works — UAE", "تجهيز داخلي · أثاث · أعمال فنية — الإمارات"],
@@ -289,6 +290,8 @@ const dict = {
     ],
     fabrics: ["Explore finishes", "استكشف الخامات"],
     helpCustom: ["Get help customising", "احصل على مساعدة في التخصيص"],
+    fromPhoto: ["Have a photo? We’ll make it", "لديك صورة؟ نصنعها لك"],
+    fromPhotoD: ["Saw another design you love?", "أعجبك تصميم آخر؟"],
     projectsSerif: ["Fit-out & contract", "التجهيز والمشاريع"],
     projectsTitle: ["Spaces we've executed", "مساحات نفّذناها"],
     projectsD: [

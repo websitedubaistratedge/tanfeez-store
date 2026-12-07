@@ -5,7 +5,7 @@ import { uid } from "./db";
 // Uploaded photos and briefs are stored in Workers KV (free tier, no card needed),
 // keyed by a random file name and served back through /api/uploads/[name].
 
-const ALLOWED = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".pdf"]);
+const ALLOWED = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".heic", ".heif", ".pdf"]);
 export const MIME: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -13,6 +13,8 @@ export const MIME: Record<string, string> = {
   ".webp": "image/webp",
   ".avif": "image/avif",
   ".gif": "image/gif",
+  ".heic": "image/heic",
+  ".heif": "image/heif",
   ".pdf": "application/pdf",
 };
 

@@ -79,6 +79,7 @@ export function Footer() {
               <h4 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted">{t("footer.explore")}</h4>
               <ul className="space-y-3 text-[0.95rem]">
                 <li><Link href="/inspiration" className="link-u">{ar ? "إلهام" : "Inspiration"}</Link></li>
+                <li><Link href="/upload" className="link-u">{t("nav.upload")}</Link></li>
                 <li><Link href="/business" className="link-u">{ar ? "للأعمال" : "For business"}</Link></li>
                 {(["projects", "services", "about", "quote", "track"] as const).map((k) => (
                   <li key={k}><Link href={`/${k}`} className="link-u">{t(`nav.${k}`)}</Link></li>

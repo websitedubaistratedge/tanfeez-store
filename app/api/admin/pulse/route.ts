@@ -29,7 +29,7 @@ export async function GET(req: Request) {
       if (coll === "requests") {
         const r = doc as unknown as QuoteRequest;
         const samples = r.service === "samples";
-        return { key: `r:${r.id}`, kind: samples ? "samples" : "quote", title: samples ? `Fabric samples ${r.number}` : `Quote request ${r.number}`, sub: [r.contact.name, r.space].filter(Boolean).join(" · "), href: "/admin/requests", at: r.createdAt };
+        return { key: `r:${r.id}`, kind: samples ? "samples" : "quote", title: samples ? `Fabric samples ${r.number}` : r.service === "photo" ? `Photo request ${r.number}` : `Quote request ${r.number}`, sub: [r.contact.name, r.space].filter(Boolean).join(" · "), href: "/admin/requests", at: r.createdAt };
       }
       const m = doc as unknown as Message;
       if (m.name === "Newsletter") return null;

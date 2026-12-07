@@ -587,6 +587,7 @@ export function Tailored({ products }: { products: Product[] }) {
         <Reveal delay={0.2} className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
           <ArrowLink href="/shop">{t("v2.fabrics")}</ArrowLink>
           <ArrowLink href="/quote?service=custom">{t("v2.helpCustom")}</ArrowLink>
+          <ArrowLink href="/upload">{t("v2.fromPhoto")}</ArrowLink>
         </Reveal>
       </div>
 

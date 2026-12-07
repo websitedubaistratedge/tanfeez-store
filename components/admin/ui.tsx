@@ -112,7 +112,7 @@ export const REQ_TONE: Record<RequestStatus, string> = {
   lost: "bg-red-400",
 };
 
-export const SERVICE_LABEL = { fitout: "Fit-out", furniture: "Furniture", technical: "Technical", custom: "Custom piece", samples: "Fabric samples" } as const;
+export const SERVICE_LABEL = { fitout: "Fit-out", furniture: "Furniture", technical: "Technical", custom: "Custom piece", samples: "Fabric samples", photo: "From a photo" } as const;
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString("en-US")}`;
 export const fmtDate = (s: string) => new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

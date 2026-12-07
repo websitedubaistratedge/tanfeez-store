@@ -2,13 +2,20 @@
 
 import { useOptimistic, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Building2, Calendar, FileText, Mail, MapPin, MessageCircle, Phone, Ruler, Trash2, Wallet, X, Clock } from "lucide-react";
+import { Building2, Calendar, FileText, Images, Mail, MapPin, MessageCircle, Phone, Ruler, Sofa, Trash2, Wallet, X, Clock } from "lucide-react";
 import clsx from "clsx";
 import { Btn, PageHeader, REQ_LABEL, REQ_TONE, SERVICE_LABEL, aed, ago, fmtDateTime, inputCls } from "./ui";
 import { deleteRequest, updateRequest } from "@/lib/admin-actions";
 import type { QuoteRequest, RequestStatus } from "@/lib/types";
 
 const COLS: RequestStatus[] = ["new", "contacted", "visit", "quoted", "won", "lost"];
+
+/** Uploaded photos (as opposed to PDFs and other briefs) can be shown inline. */
+const isImage = (f: string) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f);
+
+type Kind = "all" | "leads" | "photo" | "samples";
+const ofKind = (r: QuoteRequest, k: Kind) =>
+  k === "all" || (k === "leads" ? r.service !== "samples" && r.service !== "photo" : r.service === k);
 
 export function RequestsBoard({ requests, openId }: { requests: QuoteRequest[]; openId?: string }) {
   const [, start] = useTransition();
@@ -33,13 +40,17 @@ export function RequestsBoard({ requests, openId }: { requests: QuoteRequest[]; 
 
   const won = items.filter((r) => r.status === "won").reduce((s, r) => s + (r.value ?? 0), 0);
   // Fabric-sample requests are quick fulfilment jobs, not sales leads: keep them on their own view.
-  const [kind, setKind] = useState<"all" | "leads" | "samples">("all");
-  const shown = items.filter((r) => kind === "all" || (kind === "samples" ? r.service === "samples" : r.service !== "samples"));
-  const KINDS = [
-    { id: "all", label: "All", n: items.length },
-    { id: "leads", label: "Projects & furniture", n: items.filter((r) => r.service !== "samples").length },
-    { id: "samples", label: "Fabric samples", n: items.filter((r) => r.service === "samples").length },
-  ] as const;
+  // Photo uploads (/upload) are quick "can you make this?" replies: they get their own view too.
+  const [kind, setKind] = useState<Kind>("all");
+  const shown = items.filter((r) => ofKind(r, kind));
+  const KINDS = (
+    [
+      { id: "all", label: "All" },
+      { id: "leads", label: "Projects & furniture" },
+      { id: "photo", label: "From a photo" },
+      { id: "samples", label: "Fabric samples" },
+    ] as const
+  ).map((k) => ({ ...k, n: items.filter((r) => ofKind(r, k.id)).length }));
 
   return (
     <div className="mx-auto max-w-[1600px]">
@@ -89,6 +100,14 @@ export function RequestsBoard({ requests, openId }: { requests: QuoteRequest[]; 
                         <span className="text-[11px] font-semibold text-ink/40">{r.number}</span>
                         <span className="rounded-full bg-plate px-2 py-0.5 text-[11px] font-medium">{SERVICE_LABEL[r.service]}</span>
                       </div>
+                      {r.service === "photo" && r.files.some(isImage) && (
+                        <div className="mt-3 flex gap-1">
+                          {r.files.filter(isImage).slice(0, 3).map((f) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img key={f} src={f} alt="" loading="lazy" draggable={false} className="h-16 min-w-0 flex-1 rounded-lg bg-plate object-cover" />
+                          ))}
+                        </div>
+                      )}
                       <p className="mt-2 font-medium leading-tight">{r.contact.company || r.contact.name}</p>
                       <p className="mt-1 line-clamp-2 text-xs text-ink/55">{r.details}</p>
                       <div className="mt-3 flex items-center gap-3 text-[11px] font-semibold text-ink/50">
@@ -142,12 +161,20 @@ function Panel({ r, onClose, onStatus }: { r: QuoteRequest; onClose: () => void;
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            {[
-              { Icon: MapPin, k: "Emirate", v: r.emirate },
-              { Icon: Ruler, k: "Area", v: r.area ? `${r.area} m²` : "—" },
-              { Icon: Wallet, k: "Budget", v: r.budget || "—" },
-              { Icon: Calendar, k: "Timeline", v: r.timeline || "—" },
-            ].map(({ Icon, k, v }) => (
+            {(r.service === "photo"
+              ? [
+                  { Icon: Sofa, k: "Piece", v: r.space || "—" },
+                  { Icon: MapPin, k: "Deliver to", v: r.emirate || "—" },
+                  { Icon: Images, k: "Photos", v: String(r.files.filter(isImage).length) },
+                  { Icon: Clock, k: "Received", v: ago(r.createdAt) },
+                ]
+              : [
+                  { Icon: MapPin, k: "Emirate", v: r.emirate },
+                  { Icon: Ruler, k: "Area", v: r.area ? `${r.area} m²` : "—" },
+                  { Icon: Wallet, k: "Budget", v: r.budget || "—" },
+                  { Icon: Calendar, k: "Timeline", v: r.timeline || "—" },
+                ]
+            ).map(({ Icon, k, v }) => (
               <div key={k} className="rounded-xl bg-plate p-3">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-ink/50"><Icon className="h-3.5 w-3.5" />{k}</p>
                 <p className="mt-0.5 font-medium">{v}</p>
@@ -155,16 +182,32 @@ function Panel({ r, onClose, onStatus }: { r: QuoteRequest; onClose: () => void;
             ))}
           </div>
           <div>
-            <h3 className="mb-2 text-sm font-display font-semibold tracking-tight">Brief</h3>
+            <h3 className="mb-2 text-sm font-display font-semibold tracking-tight">{r.service === "photo" ? "Customer's notes" : "Brief"}</h3>
             <p className="whitespace-pre-wrap rounded-xl bg-plate p-4 text-sm leading-relaxed">{r.details || "—"}</p>
             {r.product && <p className="mt-2 text-sm"><b>Product:</b> {r.product}</p>}
           </div>
-          {r.files.length > 0 && (
+          {r.files.some(isImage) && (
+            <div>
+              <h3 className="mb-2 text-sm font-display font-semibold tracking-tight">Photos</h3>
+              <ul className="grid grid-cols-2 gap-2">
+                {r.files.filter(isImage).map((f, i) => (
+                  <li key={f} className={clsx(i === 0 && "col-span-2")}>
+                    <a href={f} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-xl bg-plate">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f} alt={`Photo ${i + 1}`} loading="lazy" className={clsx("w-full object-cover transition duration-500 group-hover:scale-[1.03]", i === 0 ? "max-h-80" : "aspect-square")} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-ink/45">Tap a photo to open it full size.</p>
+            </div>
+          )}
+          {r.files.some((f) => !isImage(f)) && (
             <div>
               <h3 className="mb-2 text-sm font-display font-semibold tracking-tight">Attachments</h3>
               <ul className="flex flex-wrap gap-2">
-                {r.files.map((f, i) => (
-                  <li key={f}><a href={f} target="_blank" className="flex items-center gap-2 rounded-xl bg-plate px-3 py-2 text-sm font-medium hover:bg-plate"><FileText className="h-4 w-4" /> File {i + 1}</a></li>
+                {r.files.filter((f) => !isImage(f)).map((f, i) => (
+                  <li key={f}><a href={f} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-plate px-3 py-2 text-sm font-medium hover:bg-plate"><FileText className="h-4 w-4" /> File {i + 1}</a></li>
                 ))}
               </ul>
             </div>
@@ -174,7 +217,7 @@ function Panel({ r, onClose, onStatus }: { r: QuoteRequest; onClose: () => void;
             <ul className="space-y-1.5 text-sm">
               <li className="flex items-center gap-2"><Building2 className="h-4 w-4 text-ink/40" />{r.contact.name}{r.contact.company && ` · ${r.contact.company}`}</li>
               <li><a href={`tel:${phone}`} className="flex items-center gap-2 hover:underline"><Phone className="h-4 w-4 text-ink/40" />{r.contact.phone}</a></li>
-              <li><a href={`mailto:${r.contact.email}`} className="flex items-center gap-2 hover:underline"><Mail className="h-4 w-4 text-ink/40" />{r.contact.email}</a></li>
+              {r.contact.email && <li><a href={`mailto:${r.contact.email}`} className="flex items-center gap-2 hover:underline"><Mail className="h-4 w-4 text-ink/40" />{r.contact.email}</a></li>}
             </ul>
             <a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#25D366] px-5 text-[0.88rem] font-medium text-white"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
           </div>

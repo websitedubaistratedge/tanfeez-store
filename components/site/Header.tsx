@@ -17,12 +17,14 @@ import { CircleArrow } from "@/components/ui/buttons";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { AccountButton, DrawerSignOut, useLoginHref } from "./AccountButton";
 
-type NavLink = { href: string; en: string; ar: string };
+/** `wide`: only fits in the desktop nav row on wide screens; always in the menu drawer. */
+type NavLink = { href: string; en: string; ar: string; wide?: boolean };
 const HOME_LINKS: NavLink[] = [
   { href: "/shop", en: "Shop all", ar: "تسوّق الكل" },
   { href: "/shop?c=living", en: "Living", ar: "المعيشة" },
   { href: "/shop?c=bedroom", en: "Bedroom", ar: "النوم" },
   { href: "/inspiration", en: "Inspiration", ar: "إلهام" },
+  { href: "/upload", en: "Upload a photo", ar: "ارفع صورة", wide: true },
   { href: "/about", en: "About", ar: "من نحن" },
   { href: "/contact", en: "Contact", ar: "تواصل" },
 ];
@@ -270,7 +272,7 @@ export function Header() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={biz ? "biz" : "home"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE }} className="flex items-center gap-8">
                     {LINKS.map((l) => (
-                      <Link key={l.href} href={l.href} className={clsx("link-u pb-0.5 text-[0.95rem]", isActive(l.href) && "bg-[length:100%_1px]")}>
+                      <Link key={l.href} href={l.href} className={clsx("link-u whitespace-nowrap pb-0.5 text-[0.95rem]", l.wide && "hidden xl:inline", isActive(l.href) && "bg-[length:100%_1px]")}>
                         {label(l)}
                       </Link>
                     ))}
