@@ -2,6 +2,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { readDB } from "./db";
+import { MIME, extOf, uploadStore } from "./uploads";
 import type { Message, NotifyConfig, Order, QuoteRequest } from "./types";
 
 // Order alerts: when a customer orders, asks for a quote, requests samples or writes in,
@@ -50,7 +51,10 @@ export function waNumber(phone: string) {
 }
 
 /** One alert, channel-neutral: a headline, label/value rows and where to follow up. */
-type Alert = { title: string; rows: [string, string][]; note?: string; path: string; phone?: string; email?: string };
+type Alert = { title: string; rows: [string, string][]; note?: string; path: string; phone?: string; email?: string; photos?: string[] };
+
+/** Customer photos (not PDFs) that can be shown in an email. */
+const isPhotoPath = (f: string) => /\.(jpe?g|png|gif|webp|avif|heic|heif)$/i.test(f);
 
 function describe(ev: AlertEvent): Alert {
   switch (ev.kind) {
@@ -83,6 +87,7 @@ function describe(ev: AlertEvent): Alert {
         rows: [
           ["Name", [r.contact.name, r.contact.company].filter(Boolean).join(" · ")],
           ["Phone", r.contact.phone],
+          ...(photo ? ([["Email", r.contact.email]] as [string, string][]) : []),
           ...(samples || photo
             ? []
             : ([
@@ -92,10 +97,11 @@ function describe(ev: AlertEvent): Alert {
               ] as [string, string][])),
           ["Emirate", r.emirate],
           ...(r.product ? ([["Product", r.product]] as [string, string][]) : []),
-          ...(r.files.length ? ([[photo ? "Photos" : "Files", `${r.files.length} attached`]] as [string, string][]) : []),
+          ...(r.files.length ? ([[photo ? "Photos" : "Files", `${r.files.length} ${photo ? "sent" : "attached"}`]] as [string, string][]) : []),
         ].filter(([, v]) => v) as [string, string][],
-        note: r.details ? short(r.details, 600) : undefined,
+        note: r.details ? short(r.details, photo ? 2000 : 600) : undefined,
         path: "/admin/requests",
+        photos: r.files.filter(isPhotoPath),
         phone: r.contact.phone,
         email: r.contact.email,
       };
@@ -175,15 +181,76 @@ const emailShell = (inner: string) =>
     <p style="margin:0 0 18px;font-size:13px;letter-spacing:.24em;font-weight:600">TANFEEZ</p>${inner}
   </div></div>`;
 
-function alertEmail(a: Alert, origin: string) {
+/** Escaped text with web links made clickable (customer notes often carry a Pinterest link). */
+const linkify = (t: string) =>
+  esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#1d1b19;word-break:break-all">${u}</a>`);
+
+function alertEmail(a: Alert, origin: string, pics: EmailPhotos = { inline: [], files: [], linked: [] }) {
   const rows = a.rows
     .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#8a847d;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`)
     .join("");
+  const full = (p: string) => (p.startsWith("http") ? p : origin + p);
+  // The first photo large, the rest as a row of thumbnails; each opens the full-size original.
+  const [first, ...more] = pics.inline;
+  const photos = first
+    ? `<a href="${full(first.path)}"><img src="cid:${first.cid}" alt="Customer photo 1" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:1px solid #e8e4df;border-radius:12px"></a>
+      ${more.length ? `<table role="presentation" style="border-collapse:collapse;margin-top:8px"><tr>${more
+        .map((m, i) => `<td style="padding:0 8px 0 0;vertical-align:top"><a href="${full(m.path)}"><img src="cid:${m.cid}" alt="Customer photo ${i + 2}" width="118" style="display:block;width:118px;height:auto;border:1px solid #e8e4df;border-radius:8px"></a></td>`)
+        .join("")}</tr></table>` : ""}`
+    : "";
+  // Photos not shown in the body: numbered as the customer sent them, attached ones marked.
+  const num = (p: string) => (a.photos ?? []).indexOf(p) + 1;
+  const others = [...pics.files.map((f) => ({ p: f.path, attached: true })), ...pics.linked.map((p) => ({ p, attached: false }))].sort((x, y) => num(x.p) - num(y.p));
+  const otherLinks = others.length
+    ? `<p style="margin:10px 0 0;font-size:13px;color:#8a847d">${others
+        .map((o) => `<a href="${full(o.p)}" style="color:#1d1b19">Photo ${num(o.p)}</a>${o.attached ? " (attached)" : ""}`)
+        .join(" · ")}</p>`
+    : "";
+  const btn = "display:inline-block;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;margin:0 8px 8px 0";
+  const wa = a.phone && waNumber(a.phone).length >= 10 ? `<a href="https://wa.me/${waNumber(a.phone)}" style="${btn};background:#25D366;color:#fff">WhatsApp customer</a>` : "";
   return emailShell(`
     <h1 style="margin:0 0 16px;font-size:20px;font-weight:600">${esc(a.title)}</h1>
+    ${photos || otherLinks ? `<div style="margin:0 0 18px">${photos}${otherLinks}${first ? `<p style="margin:8px 0 0;font-size:12px;color:#8a847d">Tap a photo to open it full size.</p>` : ""}</div>` : ""}
     <table style="border-collapse:collapse;font-size:14px;width:100%">${rows}</table>
-    ${a.note ? `<p style="margin:16px 0 0;padding:14px;background:#F7F6F4;border-radius:10px;font-size:14px;white-space:pre-wrap">${esc(a.note)}</p>` : ""}
-    <p style="margin:22px 0 0"><a href="${origin + a.path}" style="display:inline-block;background:#1d1b19;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px">Open in admin</a></p>`);
+    ${a.note ? `<p style="margin:16px 0 0;padding:14px;background:#F7F6F4;border-radius:10px;font-size:14px;white-space:pre-wrap">${linkify(a.note)}</p>` : ""}
+    <p style="margin:22px 0 0"><a href="${origin + a.path}" style="${btn};background:#1d1b19;color:#fff">Open in admin</a>${wa}</p>`);
+}
+
+/** A file sent with the email; inline ones are shown in the body through their content id. */
+type Attachment = { name: string; type: string; base64: string; cid: string; inline: boolean; path: string };
+type EmailPhotos = { inline: Attachment[]; files: Attachment[]; linked: string[] };
+
+function toBase64(buf: ArrayBuffer) {
+  const bytes = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// Microsoft Graph refuses sendMail requests over 4 MB and base64 adds a third, so photos are attached
+// up to about 2.6 MB in all (a shrunk phone photo is usually 0.2–0.8 MB); any beyond that go as links.
+const PHOTO_BUDGET = 2.6 * 1024 * 1024;
+
+/** Reads the request's photos from storage for the alert email. Never throws: links are the fallback. */
+async function emailPhotos(paths: string[] = []): Promise<EmailPhotos> {
+  const out: EmailPhotos = { inline: [], files: [], linked: [] };
+  if (!paths.length) return out;
+  const kv = await uploadStore().catch(() => null);
+  let left = PHOTO_BUDGET;
+  for (const [i, path] of paths.entries()) {
+    const key = path.split("/").pop() ?? "";
+    const ext = extOf(key);
+    const buf = kv ? await kv.get(key, "arrayBuffer").catch(() => null) : null;
+    if (!buf || buf.byteLength > left || !MIME[ext]) {
+      out.linked.push(path);
+      continue;
+    }
+    left -= buf.byteLength;
+    // Every mail app shows JPEG, PNG and GIF in the body; WebP, AVIF and HEIC go as plain attachments.
+    const inline = /\.(jpe?g|png|gif)$/i.test(key);
+    (inline ? out.inline : out.files).push({ name: `photo-${i + 1}${ext}`, type: MIME[ext], base64: toBase64(buf), cid: `photo${i + 1}`, inline, path });
+  }
+  return out;
 }
 
 type Store = { phone: string; whatsapp: string; email: string };
@@ -219,7 +286,7 @@ function receiptEmail(o: Order, origin: string, store: Store) {
     </p>`);
 }
 
-type Mail = { to: string[]; subject: string; html: string; replyTo?: string };
+type Mail = { to: string[]; subject: string; html: string; replyTo?: string; attachments?: Attachment[] };
 
 /** "TANFEEZ <orders@tanfeez.me>" → { name, address } */
 function parseFrom(from: string) {
@@ -231,7 +298,16 @@ async function resend(cfg: NotifyConfig["email"], msg: Mail) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${cfg.apiKey.trim()}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: cfg.from.trim(), to: msg.to, subject: msg.subject, html: msg.html, ...(msg.replyTo ? { reply_to: msg.replyTo } : {}) }),
+    body: JSON.stringify({
+      from: cfg.from.trim(),
+      to: msg.to,
+      subject: msg.subject,
+      html: msg.html,
+      ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
+      ...(msg.attachments?.length
+        ? { attachments: msg.attachments.map((a) => ({ filename: a.name, content: a.base64, content_type: a.type, ...(a.inline ? { content_id: a.cid } : {}) })) }
+        : {}),
+    }),
   });
   await check(res, "Email");
 }
@@ -273,6 +349,18 @@ async function microsoft(cfg: NotifyConfig["email"], msg: Mail) {
         toRecipients: msg.to.map(addr),
         ...(from.name ? { from: { emailAddress: { address: from.address, name: from.name } } } : {}),
         ...(msg.replyTo ? { replyTo: [addr(msg.replyTo)] } : {}),
+        ...(msg.attachments?.length
+          ? {
+              attachments: msg.attachments.map((a) => ({
+                "@odata.type": "#microsoft.graph.fileAttachment",
+                name: a.name,
+                contentType: a.type,
+                contentBytes: a.base64,
+                isInline: a.inline,
+                ...(a.inline ? { contentId: a.cid } : {}),
+              })),
+            }
+          : {}),
       },
       saveToSentItems: false,
     }),
@@ -294,7 +382,35 @@ async function sendOne(ch: Channel, cfg: NotifyConfig, ev: AlertEvent, origin: s
   if (ch === "whatsapp") return whatsapp(cfg.whatsapp, a, icon, origin);
   const to = recipients(cfg.email.to);
   if (!to.length) throw new Error("Email: add at least one address to send alerts to");
-  await mail(cfg.email, { to, subject: a.title, html: alertEmail(a, origin), replyTo: a.email?.includes("@") ? a.email : undefined });
+  await mailAlert(cfg.email, await alertMail(ev, origin, to), a, origin);
+}
+
+/**
+ * The team's alert email. Requests with photos carry them in the body (and as attachments), so the
+ * team can answer "can you make this?" straight from the inbox.
+ */
+export async function alertMail(ev: AlertEvent, origin: string, to: string[]): Promise<Mail> {
+  const a = describe(ev);
+  const pics = await emailPhotos(a.photos);
+  const attachments = [...pics.inline, ...pics.files];
+  return {
+    to,
+    subject: a.title,
+    html: alertEmail(a, origin, pics),
+    replyTo: a.email?.includes("@") ? a.email : undefined,
+    ...(attachments.length ? { attachments } : {}),
+  };
+}
+
+/** Sends with the photos; if the mail service refuses the attachments, the alert still goes out with links. */
+async function mailAlert(cfg: NotifyConfig["email"], msg: Mail, a: Alert, origin: string) {
+  try {
+    await mail(cfg, msg);
+  } catch (e) {
+    if (!msg.attachments?.length) throw e;
+    console.error("[alerts] email with photos failed, sending links instead:", e);
+    await mail(cfg, { ...msg, attachments: undefined, html: alertEmail(a, origin, { inline: [], files: [], linked: a.photos ?? [] }) });
+  }
 }
 
 const canEmail = (cfg: NotifyConfig) => {
