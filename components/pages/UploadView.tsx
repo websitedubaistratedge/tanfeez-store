@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FaqList } from "@/components/seo/FaqList";
 import { UPLOAD_FAQ } from "@/lib/seo-content";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, MotionConfig, motion, useAnimate } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Check, ChevronDown, Clock, Factory, ImagePlus, Link2, Loader2, Plus, X } from "lucide-react";
@@ -32,7 +32,7 @@ const PIECES = [
   ["Sofa", "كنبة"],
   ["Armchair", "كرسي"],
   ["Bed", "سرير"],
-  ["TV wall", "جدار تلفاز"],
+  ["TV wall", "جدار تلفزيون"],
   ["Wardrobe", "خزانة"],
   ["Table", "طاولة"],
   ["Joinery & doors", "نجارة وأبواب"],
@@ -110,7 +110,7 @@ const COPY = {
   ar: {
     eyebrow: "أعجبتك قطعة على Pinterest؟",
     title: ["أرسل لنا الصورة.", "ونحن نصنعها."],
-    sub: "كنبة من ردهة فندق، سرير من إنستغرام، جدار تلفاز من لقطة شاشة. ارفع الصورة وسيخبرك مصنعنا في دبي بما يمكننا صنعه والمقاس والسعر، عادةً خلال ساعة.",
+    sub: "كنبة من ردهة فندق، سرير من إنستغرام، جدار تلفزيون من لقطة شاشة. ارفع الصورة وسيخبرك مصنعنا في دبي بما يمكننا صنعه والمقاس والسعر، عادةً خلال ساعة.",
     promises: [
       ["رد خلال ساعة", "ما يمكننا صنعه والمقاس والسعر"],
       ["صُنع في دبي", "في مصنعنا، دون انتظار الشحن"],

@@ -1,7 +1,7 @@
 import "server-only";
 import type { Metadata } from "next";
 import { getLang } from "./lang";
-import type { Lang } from "./types";
+import { langPath } from "./lang-path";
 
 /**
  * Search: one place that writes every page's title, description, canonical address and its
@@ -16,11 +16,7 @@ export const SITE = "https://tanfeez.me";
 /** An English / Arabic pair. */
 export type Pair = { en: string; ar: string };
 
-/** "/shop?c=sofas" → "/shop?c=sofas&lang=ar" for Arabic; English keeps the plain address. */
-export function langPath(path: string, lang: Lang) {
-  if (lang === "en") return path;
-  return `${path}${path.includes("?") ? "&" : "?"}lang=ar`;
-}
+export { langPath };
 
 export const absolute = (path: string) => (/^https?:/.test(path) ? path : `${SITE}${path.startsWith("/") ? "" : "/"}${path}`);
 

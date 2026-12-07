@@ -1,9 +1,9 @@
 "use client";
 
-import { HOME_FAQ, categoryHref } from "@/lib/seo-content";
+import { CATEGORY_PAGES, HOME_FAQ, categoryHref } from "@/lib/seo-content";
 import Image from "next/image";
 import { FaqList } from "@/components/seo/FaqList";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Plus } from "lucide-react";
@@ -81,7 +81,7 @@ export function Hero({ image, look }: { image: string; look?: Product }) {
   }, []);
 
   const usps = [
-    lang === "ar" ? "صُنع في ورشتنا بدبي" : "Made in our Dubai workshop",
+    lang === "ar" ? "صُنع في مصنعنا بدبي" : "Made in our Dubai factory",
     lang === "ar" ? "توصيل وتركيب في الإمارات" : "Delivered & installed UAE-wide",
     lang === "ar" ? "ضمان 5 سنوات" : "5-year frame warranty",
   ];
@@ -94,7 +94,7 @@ export function Hero({ image, look }: { image: string; look?: Product }) {
           <div className="hero-zoom absolute inset-0">
             {/* slow, endless drift after the entrance zoom */}
             <motion.div className="absolute inset-0" animate={{ scale: [1, 1.05] }} transition={{ duration: 20, delay: 2.6, ease: "linear", repeat: Infinity, repeatType: "mirror" }}>
-              <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-[72%_60%]" />
+              <Image src={image} alt={lang === "ar" ? "غرفة معيشة بأثاث تنفيذ المصنوع في دبي" : "Living room with TANFEEZ furniture made in Dubai"} fill priority sizes="100vw" className="object-cover object-[72%_60%]" />
             </motion.div>
           </div>
           <div className="absolute inset-0 hidden bg-gradient-to-r from-white/80 via-white/30 to-transparent lg:block rtl:bg-gradient-to-l" />
@@ -150,11 +150,14 @@ export function Hero({ image, look }: { image: string; look?: Product }) {
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
           {lang === "ar" ? "أثاث حسب الطلب · صُنع في دبي منذ 2021" : "Custom furniture · Made in Dubai since 2021"}
         </p>
-        <p className="font-serif text-[1.35rem] leading-tight text-ink-2 lg:text-[2rem]">
-          <WordsRise text={t("v2.heroSerif")} delay={0.3} />
-        </p>
-        <h1 className="mt-1 max-w-[38rem] font-display text-[clamp(1.46rem,3.2vw,3.13rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-          <WordsRise text={t("v2.heroTitle")} delay={0.55} />
+        {/* One heading for both lines, so it says what and where: "Made in Dubai … custom furniture". */}
+        <h1>
+          <span className="block font-serif text-[1.35rem] font-normal leading-tight text-ink-2 lg:text-[2rem]">
+            <WordsRise text={t("v2.heroSerif")} delay={0.3} />
+          </span>
+          <span className="mt-1 block max-w-[38rem] font-display text-[clamp(1.46rem,3.2vw,3.13rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+            <WordsRise text={t("v2.heroTitle")} delay={0.55} />
+          </span>
         </h1>
         <div className="fade-up mt-6 grid grid-cols-[1fr_auto] gap-2 lg:mt-9 lg:flex lg:flex-wrap lg:gap-3" style={{ animationDelay: "1.05s" }}>
           <PillLink href="/shop" className="whitespace-nowrap px-4 lg:px-7">{t("v2.heroShop")}</PillLink>
@@ -713,7 +716,7 @@ export function ProjectsShowcase({ projects }: { projects: Project[] }) {
 }
 
 /* ───────────────────────── Clients ───────────────────────── */
-const CLIENTS = ["Galeries Lafayette", "Harvey Nichols", "VOX Cinemas", "Corneliani", "Pal Zileri", "Peserico", "Drykorn", "Pellini", "L'Étrange", "Vilhelm Parfumerie", "The Art of Shaving", "Sharjah Airport"];
+const CLIENTS = ["Galeries Lafayette", "Harvey Nichols", "VOX Cinemas", "Corneliani", "Pal Zileri", "Peserico", "Drykorn", "Pellini", "L'Étrange", "Vilhelm Parfumerie", "The Art of Shaving"];
 export function Clients() {
   const { t } = useSite();
   return (
@@ -815,6 +818,45 @@ export function Heritage({ projectCount }: { projectCount: number }) {
             </Reveal>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── About, in plain words ───────────────────────── */
+const INTRO = {
+  en: {
+    title: "A furniture factory in Dubai",
+    text: "TANFEEZ is a furniture maker with its own factory in Dubai Investment Park 2. Since 2021 we have made sofas, L-shaped sofas, beds, TV walls, fitted wardrobes, tables and joinery to order, in the size, fabric and finish you choose. Each piece shows its own lead time: most sofas, beds and tables are ready in 7–21 days, and wardrobes and TV walls built to your measurements take 3–5 weeks after we measure. Our own team delivers and installs in all seven emirates, free over AED {free}. The same factory builds fit-outs for Galeries Lafayette, VOX Cinemas and Harvey Nichols.",
+  },
+  ar: {
+    title: "مصنع أثاث في دبي",
+    text: "تنفيذ صانع أثاث يملك مصنعه في مجمع دبي للاستثمار 2. منذ 2021 نصنع الكنب وكنب الزاوية وحرف L والأسرّة وغرف النوم وجدران التلفزيون وخزائن الملابس والطاولات وأعمال النجارة تفصيلاً حسب الطلب، بالمقاس والقماش واللون الذي تختاره. تظهر مدة تجهيز كل قطعة في صفحتها: معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفزيون المصنوعة بمقاساتك خلال 3–5 أسابيع بعد القياس. فريقنا يوصل ويركّب في الإمارات السبع، ومجاناً فوق {free} درهم. ومن المصنع نفسه تخرج مشاريع غاليري لافاييت وفوكس سينما وهارفي نيكولز.",
+  },
+} as const;
+
+export function Intro() {
+  const { lang, settings } = useSite();
+  const c = INTRO[lang];
+  const free = (settings.freeDeliveryOver || 5000).toLocaleString("en-US");
+  return (
+    <section className="border-t border-line py-14 md:py-24">
+      <div className="mx-auto grid max-w-[1100px] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_2fr]">
+        <h2 className="font-display text-[clamp(1.22rem,2.18vw,1.77rem)] tracking-[-0.02em]">
+          <SplitLines lines={[c.title]} />
+        </h2>
+        <div>
+          <Reveal>
+            <p className="font-serif text-[1.2rem] leading-relaxed text-ink-2 md:text-[1.3rem]">{c.text.replace("{free}", free)}</p>
+          </Reveal>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+            {CATEGORY_PAGES.map((p) => (
+              <li key={p.slug}>
+                <ArrowLink href={`/furniture/${p.slug}`}>{p.name[lang]}</ArrowLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

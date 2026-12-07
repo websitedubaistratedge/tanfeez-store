@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import clsx from "clsx";

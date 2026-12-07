@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { ArrowLeft, ArrowRight, Check, FileText, Hammer, Loader2, Ruler, Sofa, UploadCloud, Wrench, X } from "lucide-react";
 import clsx from "clsx";
 import { useSite } from "@/components/providers";

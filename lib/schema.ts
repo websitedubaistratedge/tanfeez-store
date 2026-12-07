@@ -100,7 +100,8 @@ export function siteGraph(s: Settings, lang: Lang, pay: { tabby: boolean; tamara
         ...(hours ? { openingHoursSpecification: hours } : {}),
         areaServed,
         currenciesAccepted: "AED",
-        paymentAccepted: ["Cash", "Bank Transfer", pay.card && "Credit Card", pay.tabby && "Tabby", pay.tamara && "Tamara"].filter(Boolean).join(", "),
+        // Matches what the site promises everywhere: cash, transfer, Tabby and Tamara (cards once switched on).
+        paymentAccepted: ["Cash", "Bank Transfer", "Tabby", "Tamara", pay.card && "Credit Card"].filter(Boolean).join(", "),
         sameAs,
       },
       {
@@ -111,11 +112,6 @@ export function siteGraph(s: Settings, lang: Lang, pay: { tabby: boolean; tamara
         alternateName: "تنفيذ",
         inLanguage: ["en-AE", "ar-AE"],
         publisher: { "@id": ORG_ID },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${SITE}/shop?q={search_term_string}` },
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };

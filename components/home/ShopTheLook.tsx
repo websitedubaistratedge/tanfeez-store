@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Plus, ShoppingBag } from "lucide-react";
@@ -66,7 +66,7 @@ export function ShopTheLook({ looks, standalone = false }: { looks: ResolvedLook
             <div>
               <Reveal><p className="font-serif text-[1.3rem] leading-none text-ink-2 md:text-[1.57rem]">{lang === "ar" ? "تسوّق الإطلالة" : "Shop the look"}</p></Reveal>
               <h2 className="mt-1 font-display text-[clamp(1.22rem,2.18vw,1.77rem)] font-semibold tracking-[-0.02em]">
-                <SplitLines lines={[lang === "ar" ? "غرف حقيقية، قطع حقيقية" : "Real rooms, real pieces"]} />
+                <SplitLines lines={[lang === "ar" ? "غرف منسّقة بقطعنا" : "Rooms styled with our pieces"]} />
               </h2>
             </div>
             <Reveal delay={0.1} className="hidden md:block"><ArrowLink href="/inspiration">{lang === "ar" ? "كل الإلهامات" : "All inspiration"}</ArrowLink></Reveal>

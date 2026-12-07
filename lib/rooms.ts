@@ -11,12 +11,12 @@ export const ROOMS: Record<RoomId, { en: string; ar: string; blurb: { en: string
   living: {
     en: "Living room",
     ar: "غرفة المعيشة",
-    blurb: { en: "Sofas, armchairs, media walls and tables for the room you live in most.", ar: "كنب وكراسي وجدران تلفاز وطاولات للغرفة التي تعيش فيها أكثر." },
+    blurb: { en: "Sofas, armchairs, media walls and tables for the room you live in most.", ar: "كنب وكراسي وجدران تلفزيون وطاولات للغرفة التي تعيش فيها أكثر." },
     has: (p) => ["sofas", "armchairs", "media", "tables"].includes(p.category) && !/vanity/.test(p.slug),
     links: [
       { c: "sofas", href: "/furniture/sofas", en: "Sofas", ar: "الكنب" },
       { c: "armchairs", href: "/furniture/armchairs", en: "Armchairs", ar: "الكراسي المنفردة" },
-      { c: "media", href: "/furniture/tv-walls", en: "TV & media walls", ar: "جدران التلفاز" },
+      { c: "media", href: "/furniture/tv-walls", en: "TV & media walls", ar: "جدران التلفزيون" },
       { c: "tables", href: "/furniture/tables", en: "Tables", ar: "الطاولات" },
     ],
   },

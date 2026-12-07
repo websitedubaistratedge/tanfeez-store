@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getHomeProducts } from "@/lib/data";
+import { getHomeProducts, getProjects } from "@/lib/data";
 import { getLang } from "@/lib/lang";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbs, collectionSchema, faqPage } from "@/lib/schema";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FurniturePage({ params }: Props) {
   const page = categoryPage((await params).slug);
   if (!page) notFound();
-  const [all, lang] = await Promise.all([getHomeProducts(), getLang()]);
+  const [all, lang, projects] = await Promise.all([getHomeProducts(), getLang(), getProjects()]);
   const products = all.filter((p) => p.category === page.category).sort((a, b) => Number(b.featured) - Number(a.featured));
   const ar = lang === "ar";
   const path = `/furniture/${page.slug}`;
@@ -51,7 +51,12 @@ export default async function FurniturePage({ params }: Props) {
           faqPage(page.faq, lang, path),
         ]}
       />
-      <CategoryLanding page={page} products={products} others={others} />
+      <CategoryLanding
+        page={page}
+        products={products}
+        others={others}
+        projects={[...projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4).map((p) => ({ slug: p.slug, client: p.client, title: p.title, location: p.location }))}
+      />
     </>
   );
 }

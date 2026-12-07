@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Eye, Heart, Plus } from "lucide-react";
 import { useId, useState } from "react";
@@ -17,7 +17,12 @@ import { photographedColours, quickLine } from "@/lib/configurator";
 export function materialTags(p: Product, lang: "en" | "ar") {
   return tx(p.materials, lang)
     .split(/[,،]/)
-    .map((x) => x.trim().split(" ").slice(0, 2).join(" "))
+    .map((x) => {
+      const words = x.trim().split(/\s+/).slice(0, 2);
+      while (words.length > 1 && /^(or|and|with|in|of|&|أو|و|مع|من|في)$/i.test(words[words.length - 1])) words.pop();
+      return words.join(" ");
+    })
+    .filter(Boolean)
     .slice(0, 2)
     .join(" • ");
 }

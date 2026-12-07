@@ -171,15 +171,26 @@ export function Tilt({ children, className, max = 8 }: { children: React.ReactNo
   );
 }
 
-/** Animated number that counts up when visible. */
+/**
+ * Animated number that counts up when visible. The page HTML carries the real number (what search
+ * engines, AI assistants and visitors without JavaScript read); the count-up starts in the browser.
+ */
 export function CountUp({ to, suffix = "", prefix = "", className, raw = false }: { to: number; suffix?: string; prefix?: string; className?: string; raw?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to);
+  const counted = useRef(false);
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) return setV(to);
+    if (reduce || counted.current) return;
+    if (!inView) {
+      // Not on screen yet: start from zero so the count-up plays when it scrolls into view.
+      const el = ref.current;
+      const r = el?.getBoundingClientRect();
+      if (r && (r.top > window.innerHeight || r.bottom < 0)) setV(0);
+      return;
+    }
+    counted.current = true;
     const c = animate(0, to, { duration: 2.2, ease: EASE, onUpdate: (n) => setV(Math.round(n)) });
     return () => c.stop();
   }, [inView, to, reduce]);

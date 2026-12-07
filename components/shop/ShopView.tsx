@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo, useState, useEffect } from "react";
 import { ArrowDownUp, ArrowLeft, Check, SlidersHorizontal, X } from "lucide-react";

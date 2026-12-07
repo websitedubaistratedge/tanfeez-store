@@ -1,14 +1,14 @@
 "use client";
 
 import { categoryHref } from "@/lib/seo-content";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { useState, useTransition } from "react";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useSite } from "@/components/providers";
 import { Logo } from "@/components/ui/Logo";
 import { CircleArrow } from "@/components/ui/buttons";
-import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { subscribe } from "@/lib/actions";
 import { Reveal } from "@/components/ui/motion";
 
@@ -25,7 +25,7 @@ export function Footer() {
   const shop = [
     ["sofas", "Sofas & lounge", "الكنب والجلسات"],
     ["beds", "Beds", "الأسرّة"],
-    ["media", "TV & media walls", "جدران التلفاز"],
+    ["media", "TV & media walls", "جدران التلفزيون"],
     ["storage", "Wardrobes", "الخزائن"],
     ["tables", "Tables", "الطاولات"],
   ];
@@ -58,7 +58,6 @@ export function Footer() {
               {[
                 { href: `https://instagram.com/${settings.instagram}`, Icon: InstagramIcon, label: "Instagram" },
                 { href: `https://wa.me/${settings.whatsapp}`, Icon: WhatsAppIcon, label: "WhatsApp" },
-                { href: "https://www.linkedin.com", Icon: LinkedInIcon, label: "LinkedIn" },
               ].map(({ href, Icon, label }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 transition hover:border-ink hover:bg-ink hover:text-white">
                   <Icon className="h-4 w-4" />

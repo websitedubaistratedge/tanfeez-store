@@ -1,4 +1,4 @@
-import { MIME, extOf, uploadStore } from "@/lib/uploads";
+import { MIME, extOf, isPrivateUpload, uploadStore } from "@/lib/uploads";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
@@ -12,6 +12,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ name: s
       "Content-Type": MIME[ext],
       "Cache-Control": "public, max-age=31536000, immutable",
       "X-Content-Type-Options": "nosniff",
+      // Photos and files customers send us never appear in search results.
+      ...(isPrivateUpload(name) ? { "X-Robots-Tag": "noindex, noimageindex, nofollow" } : {}),
     },
   });
 }

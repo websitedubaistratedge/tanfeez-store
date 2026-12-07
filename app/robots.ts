@@ -6,8 +6,9 @@ import { SITE } from "@/lib/seo";
  * Gemini, Copilot…), so they can find and recommend TANFEEZ. Only private areas are closed.
  */
 
-const PRIVATE = ["/admin", "/api/", "/checkout", "/account", "/login", "/reset", "/track", "/*?*q=", "/*?*w=1"];
-// Customer uploads are private, but product photos served from /api/uploads must stay visible.
+// Search results, the wishlist, sign-in and order tracking are crawlable but carry noindex instead.
+const PRIVATE = ["/admin", "/api/", "/checkout", "/account", "/reset"];
+// Product photos are served from /api/uploads; files customers send us carry noindex (see the route).
 const ALLOW = ["/", "/api/uploads/"];
 
 const AI_BOTS = [
@@ -36,6 +37,5 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: AI_BOTS, allow: ALLOW, disallow: PRIVATE },
     ],
     sitemap: `${SITE}/sitemap.xml`,
-    host: SITE,
   };
 }

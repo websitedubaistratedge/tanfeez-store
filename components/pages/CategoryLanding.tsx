@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { ArrowRight, BadgeCheck, Factory, ImagePlus, SlidersHorizontal, Truck, Wallet } from "lucide-react";
 import { useSite } from "@/components/providers";
 import { PageHero } from "@/components/site/PageHero";
@@ -10,6 +10,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { FaqList } from "@/components/seo/FaqList";
 import type { CategoryPage, Pair } from "@/lib/seo-content";
 import type { Product } from "@/lib/types";
+import { EMIRATES, emirateName } from "@/lib/i18n";
 
 const COPY = {
   en: {
@@ -29,6 +30,10 @@ const COPY = {
     photoCta: "Upload a photo",
     faqTitle: "Good to know",
     more: "More furniture made in Dubai",
+    deliveryTitle: "Delivery and installation by emirate",
+    free: "Free over AED {n}",
+    projectsTitle: "The same factory, for these brands",
+    allProjects: "All projects",
   },
   ar: {
     shop: "المتجر",
@@ -47,12 +52,18 @@ const COPY = {
     photoCta: "ارفع صورة",
     faqTitle: "معلومات مفيدة",
     more: "المزيد من الأثاث المصنوع في دبي",
+    deliveryTitle: "التوصيل والتركيب حسب الإمارة",
+    free: "مجاناً فوق {n} درهم",
+    projectsTitle: "المصنع نفسه نفّذ لهذه العلامات",
+    allProjects: "كل المشاريع",
   },
 } as const;
 
 const ICONS = [Factory, Truck, BadgeCheck, Wallet];
 
-export function CategoryLanding({ page, products, others }: { page: CategoryPage; products: Product[]; others: { slug: string; name: Pair }[] }) {
+type ProjectLink = { slug: string; client: string; title: Pair; location: Pair };
+
+export function CategoryLanding({ page, products, others, projects }: { page: CategoryPage; products: Product[]; others: { slug: string; name: Pair }[]; projects: ProjectLink[] }) {
   const { lang, settings } = useSite();
   const c = COPY[lang];
   const free = (settings.freeDeliveryOver || 5000).toLocaleString("en-US");
@@ -106,9 +117,46 @@ export function CategoryLanding({ page, products, others }: { page: CategoryPage
                 );
               })}
             </ul>
+            {/* Delivery fee for each emirate, as charged at checkout. */}
+            <div className="mt-10 border-t border-ink/10 pt-6">
+              <h3 className="text-[0.95rem] font-medium">{c.deliveryTitle}</h3>
+              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-[0.92rem] text-muted sm:grid-cols-3">
+                {EMIRATES.filter((e) => settings.deliveryFees?.[e] != null).map((e) => (
+                  <li key={e} className="flex justify-between gap-3">
+                    <span>{emirateName(e, lang)}</span>
+                    <span className="tabular-nums text-ink">{lang === "ar" ? `${settings.deliveryFees[e]} درهم` : `AED ${settings.deliveryFees[e]}`}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[0.92rem]">{c.free.replace("{n}", free)}</p>
+            </div>
           </div>
         </div>
       </section>
+
+      {projects.length > 0 && (
+        <section className="pt-14 md:pt-24">
+          <div className="mx-auto max-w-[1100px] px-5 md:px-10">
+            <div className="flex items-end justify-between gap-6">
+              <h2 className="font-display text-[clamp(1.22rem,2.18vw,1.77rem)] tracking-[-0.02em]">{c.projectsTitle}</h2>
+              <ArrowLink href="/projects" className="hidden shrink-0 sm:inline-flex">{c.allProjects}</ArrowLink>
+            </div>
+            <ul className="mt-6 grid border-t border-line sm:grid-cols-2">
+              {projects.map((p) => (
+                <li key={p.slug} className="border-b border-line">
+                  <Link href={`/projects/${p.slug}`} className="group flex items-center justify-between gap-4 py-4 sm:pe-6">
+                    <span>
+                      <span className="block font-medium">{p.client}</span>
+                      <span className="block text-[0.9rem] text-muted">{(lang === "ar" && p.title.ar) || p.title.en} · {(lang === "ar" && p.location.ar) || p.location.en}</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 stroke-[1.5] transition-transform duration-500 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="py-14 md:py-24">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">

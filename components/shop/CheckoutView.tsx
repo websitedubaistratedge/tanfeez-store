@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, useTransition } from "react";
 import { Check, CreditCard, Loader2, Lock, UserRound } from "lucide-react";

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, ShoppingBag } from "lucide-react";
@@ -81,7 +81,7 @@ export function InspirationView({ looks }: { looks: ResolvedLook[] }) {
       <PageHero
         eyebrow={ar ? "إلهام" : "The lookbook"}
         title={ar ? ["غرف تستحق", "أن تُعاش"] : ["Rooms worth", "living in"]}
-        sub={ar ? "غرف حقيقية من تنسيق فريقنا. اختر غرفة لترى قطعها وتتسوّقها." : "Real rooms styled by our team. Pick a room to see and shop its pieces."}
+        sub={ar ? "غرف من تنسيق فريقنا. اختر غرفة لترى قطعها وتتسوّقها." : "Rooms styled by our team. Pick a room to see and shop its pieces."}
       >
         <div className="flex items-center gap-6 text-[0.88rem] text-ink-2">
           <span><span className="font-semibold text-ink tabular-nums">{looks.length}</span> {ar ? "غرف" : "rooms"}</span>

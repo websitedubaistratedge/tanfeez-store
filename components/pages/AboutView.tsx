@@ -97,7 +97,7 @@ const FACTS = {
       ["Company", "TANFEEZ Aamal Technical Contracting LLC, founded in Dubai in 2021"],
       ["What we make", "Sofas, armchairs, beds, TV and media walls, fitted wardrobes, tables, vanities, stairs, doors and joinery, plus turnkey fit-out for shops, restaurants, hotels and offices"],
       ["Where", "Our own factory in Dubai Investment Park 2, Dubai"],
-      ["Lead time", "Most sofas, beds and tables in 7–21 days; wardrobes and media walls 3–5 weeks after measuring"],
+      ["Lead time", "Shown on every piece. Most sofas, beds and tables take 7–21 days; wardrobes and TV walls built to your measurements take 3–5 weeks after measuring"],
       ["Delivery", "Delivered and installed by our own team in all seven emirates, free over AED {free}"],
       ["Payment", "Cash on delivery, bank transfer, or interest-free with Tabby (4 payments) or Tamara (3)"],
       ["Warranty", "5 years on upholstered frames, 12 months on other manufacturing defects"],
@@ -107,10 +107,10 @@ const FACTS = {
   ar: {
     title: "تنفيذ في سطور",
     rows: [
-      ["الشركة", "تنفيذ لأعمال المقاولات الفنية ش.ذ.م.م، تأسست في دبي عام 2021"],
+      ["الشركة", "تنفيذ أعمال للمقاولات الفنية ذ.م.م، تأسست في دبي عام 2021"],
       ["ما نصنعه", "الكنب والكراسي والأسرّة وجدران التلفزيون والخزائن المدمجة والطاولات والتسريحات والسلالم والأبواب والنجارة، إلى جانب التشطيبات المتكاملة للمحلات والمطاعم والفنادق والمكاتب"],
       ["أين", "في مصنعنا في مجمع دبي للاستثمار 2، دبي"],
-      ["مدة التنفيذ", "معظم الكنب والأسرّة والطاولات خلال 7–21 يوماً، والخزائن وجدران التلفزيون خلال 3–5 أسابيع بعد القياس"],
+      ["مدة التنفيذ", "تظهر في صفحة كل قطعة. معظم الكنب والأسرّة والطاولات خلال 7–21 يوماً، والخزائن وجدران التلفزيون المصنوعة بمقاساتك خلال 3–5 أسابيع بعد القياس"],
       ["التوصيل", "يوصله فريقنا ويركّبه في الإمارات السبع، ومجاناً فوق {free} درهم"],
       ["الدفع", "نقداً عند الاستلام أو تحويل بنكي أو بدون فوائد مع تابي (4 دفعات) أو تمارا (3 دفعات)"],
       ["الضمان", "5 سنوات على هياكل الأثاث المنجّد و12 شهراً على عيوب التصنيع الأخرى"],

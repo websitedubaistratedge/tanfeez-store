@@ -1,7 +1,7 @@
 import { readDB } from "@/lib/db";
 import { getActiveProducts, getProjects, isBusinessProduct } from "@/lib/data";
 import { SITE, absolute } from "@/lib/seo";
-import { CATEGORY_PAGES } from "@/lib/seo-content";
+import { CATEGORY_PAGES, HOME_FAQ, UPLOAD_FAQ } from "@/lib/seo-content";
 
 /**
  * /llms.txt: a plain summary of TANFEEZ for AI assistants (ChatGPT, Perplexity, Claude, Gemini,
@@ -30,7 +30,7 @@ export async function GET() {
     "",
     "- What: made-to-order furniture (sofas, L-shaped and modular sofas, armchairs, beds, TV and media walls, fitted wardrobes, dining and coffee tables, vanities, stairs, doors and joinery) and interior fit-out.",
     "- Where it is made: TANFEEZ's own factory in Dubai Investment Park 2, Dubai. Pieces are made here, so there is no wait for shipping from abroad.",
-    "- Lead times: most sofas, beds and tables are ready in 7 to 21 days; wardrobes and media walls take 3 to 5 weeks after measuring.",
+    "- Lead times: each product page shows its own lead time. Most sofas, beds and tables are ready in 7 to 21 days; wardrobes and TV walls built to the customer's measurements take 3 to 5 weeks after measuring.",
     "- Customisation: size, fabric (bouclé, linen blend, performance velvet, full-grain leather) and colour can be chosen; free fabric samples are available.",
     `- Made from a photo: customers can upload a photo of any piece (Pinterest, Instagram, a hotel) at ${SITE}/upload and get what can be made, the size and the price, usually within the hour.`,
     `- Delivery: TANFEEZ's own team delivers and installs in Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Free over AED ${free}${fees ? `; otherwise ${fees}` : ""}.`,
@@ -43,7 +43,7 @@ export async function GET() {
     "## Contact",
     "",
     `- Address: ${s.address.en}`,
-    `- Opening hours: ${s.hours.en.replace(/\s*·\s*/, ", ")}`,
+    `- Opening hours: ${s.hours.en.replace(/\s*·\s*/, ", ")}${/sat\S*\s*[–-]\s*thu/i.test(s.hours.en) ? " (closed on Fridays)" : ""}`,
     `- Phone: ${s.phone}${s.mobile ? ` / ${s.mobile}` : ""}`,
     s.whatsapp ? `- WhatsApp: https://wa.me/${s.whatsapp.replace(/\D/g, "")}` : null,
     `- Email: ${s.email}`,
@@ -56,7 +56,7 @@ export async function GET() {
     "",
     "## Products",
     "",
-    ...home.map((p) => `- [${p.name.en}](${absolute(`/shop/${p.slug}`)}): ${p.description.en}${p.dimensions ? ` Size: ${p.dimensions}.` : ""} Made in Dubai.`),
+    ...home.map((p) => `- [${p.name.en}](${absolute(`/shop/${p.slug}`)}): ${p.description.en}${p.dimensions ? ` Size: ${p.dimensions}.` : ""}${p.leadTimeDays ? ` Lead time: about ${p.leadTimeDays} days.` : ""} Made in Dubai.`),
     "",
     "## Services",
     "",
@@ -64,10 +64,6 @@ export async function GET() {
     `- [Services overview](${absolute("/services")}): fit-out, furniture production and technical works.`,
     `- [Upload a photo, we make it](${absolute("/upload")})`,
     `- [Request a quote](${absolute("/quote")})`,
-    "",
-    "## Projects",
-    "",
-    ...projects.map((p) => `- [${p.client}: ${p.title.en}](${absolute(`/projects/${p.slug}`)})${p.location.en ? `, ${p.location.en}` : ""}`),
     "",
     "## Policies",
     "",
@@ -79,6 +75,15 @@ export async function GET() {
     "## Arabic",
     "",
     `Every page is also available in Arabic: add ?lang=ar to the address, for example ${SITE}/?lang=ar or ${SITE}/furniture/sofas?lang=ar.`,
+    "",
+    "## FAQ",
+    "",
+    ...[...HOME_FAQ, ...UPLOAD_FAQ].flatMap((f) => [`### ${f.q.en}`, "", f.a.en, ""]),
+    "## Optional",
+    "",
+    "### Projects",
+    "",
+    ...projects.map((p) => `- [${p.client}: ${p.title.en}](${absolute(`/projects/${p.slug}`)})${p.location.en ? `, ${p.location.en}` : ""}`),
     "",
   ];
 

@@ -6,6 +6,7 @@ import { CATEGORY_PAGES } from "@/lib/seo-content";
 /**
  * /sitemap.xml: every page search engines should know about, each in English and in Arabic
  * (`?lang=ar`), with the two linked as alternates and product / project photos listed.
+ * No lastmod: products have no "last edited" date yet, and a wrong date is worse than none.
  */
 
 export const dynamic = "force-dynamic";
@@ -29,7 +30,6 @@ function both(path: string, o: { priority: number; changeFrequency: Entry["chang
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, projects] = await Promise.all([getActiveProducts(), getProjects()]);
   const live = new Set(products.map((p) => p.category));
-  const latest = products.map((p) => p.createdAt).sort().at(-1);
 
   const pages: [string, number, Entry["changeFrequency"]][] = [
     ["/", 1, "weekly"],
@@ -48,17 +48,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return [
-    ...pages.flatMap(([path, priority, changeFrequency]) => both(path, { priority, changeFrequency, lastModified: path === "/shop" || path === "/" ? latest : undefined })),
+    ...pages.flatMap(([path, priority, changeFrequency]) => both(path, { priority, changeFrequency })),
     ...CATEGORY_PAGES.filter((c) => live.has(c.category)).flatMap((c) => {
       const items = products.filter((p) => p.category === c.category);
       return both(`/furniture/${c.slug}`, {
         priority: 0.9,
         changeFrequency: "weekly",
-        lastModified: items.map((p) => p.createdAt).sort().at(-1),
         images: items.map((p) => p.images[0]).filter(Boolean),
       });
     }),
-    ...products.flatMap((p) => both(`/shop/${p.slug}`, { priority: 0.7, changeFrequency: "monthly", lastModified: p.createdAt, images: p.images })),
+    ...products.flatMap((p) => both(`/shop/${p.slug}`, { priority: 0.7, changeFrequency: "monthly", images: p.images })),
     ...projects.flatMap((p) => both(`/projects/${p.slug}`, { priority: 0.5, changeFrequency: "yearly", images: p.images.map((i) => i.src) })),
   ];
 }

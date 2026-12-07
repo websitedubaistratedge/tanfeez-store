@@ -28,14 +28,14 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     category: "sofas",
     name: { en: "Sofas & lounge", ar: "الكنب والجلسات" },
     h1: { en: "Sofas made in Dubai", ar: "كنب يُصنع في دبي" },
-    title: { en: "Sofas in Dubai, Made to Order in Our Factory", ar: "كنب في دبي حسب الطلب من مصنعنا" },
+    title: { en: "Sofas in Dubai, Made to Order in Our Factory", ar: "كنب تفصيل في دبي: كنب زاوية وحرف L من مصنعنا" },
     description: {
       en: "L-shaped, modular, channel and Chesterfield sofas made in our Dubai factory in the size, fabric and colour you choose. Delivered and installed across the UAE.",
       ar: "كنب على شكل L وكنب مودولار وتشيسترفيلد يُصنع في مصنعنا في دبي بالمقاس والقماش واللون الذي تختاره، مع التوصيل والتركيب في جميع الإمارات.",
     },
     intro: {
-      en: "Every TANFEEZ sofa is built to order in our factory in Dubai Investment Park: L-shaped and corner sofas, modular sets, channel-tufted and Chesterfield designs, and long sofas for a majlis. Choose the size, then the fabric (bouclé, linen blend, performance velvet or full-grain leather) and the colour. Most sofas are ready in 7 to 21 days with no shipping from abroad, and our own team delivers and installs them anywhere in the UAE. Frames carry a 5-year warranty, and you can pay in 4 with Tabby or in 3 with Tamara.",
-      ar: "كل كنبة من تنفيذ تُصنع حسب الطلب في مصنعنا بمجمع دبي للاستثمار: كنب زاوية وعلى شكل L، وأطقم مودولار، وتصاميم مضلّعة وتشيسترفيلد، وكنب طويل للمجالس. اختر المقاس ثم القماش (بوكليه أو مزيج الكتان أو مخمل عملي أو جلد طبيعي كامل الحبيبات) واللون. معظم الكنب جاهز خلال 7 إلى 21 يوماً دون انتظار الشحن من الخارج، ويوصله فريقنا ويركّبه في أي مكان في الإمارات. الهياكل مضمونة 5 سنوات، ويمكنك الدفع على 4 دفعات مع تابي أو 3 مع تمارا.",
+      en: "Every TANFEEZ sofa is built to order in our factory in Dubai Investment Park: L-shaped and corner sofas, modular sets, channel-tufted and Chesterfield designs, and long sofas for a majlis. Choose the size, then the fabric (bouclé, linen blend, performance velvet or full-grain leather) and the colour. Most sofas are ready in 7 to 21 days with no shipping from abroad, and our own team delivers and installs them anywhere in the UAE. Frames carry a 5-year warranty, and you can pay in 4 with Tabby or in 3 with Tamara. The same factory made the bespoke lounge sofas for THEATRE by VOX at Mall of the Emirates.",
+      ar: "كل كنبة من تنفيذ تُصنع حسب الطلب في مصنعنا بمجمع دبي للاستثمار: كنب زاوية وعلى شكل L، وأطقم مودولار، وتصاميم مضلّعة وتشيسترفيلد، وكنب طويل للمجالس. اختر المقاس ثم القماش (بوكليه أو مزيج الكتان أو مخمل عملي أو جلد طبيعي كامل الحبيبات) واللون. معظم الكنب جاهز خلال 7 إلى 21 يوماً دون انتظار الشحن من الخارج، ويوصله فريقنا ويركّبه في أي مكان في الإمارات. الهياكل مضمونة 5 سنوات، ويمكنك الدفع على 4 دفعات مع تابي أو 3 مع تمارا. ومن المصنع نفسه خرجت الكنب المصممة خصيصاً لصالة THEATRE by VOX في مول الإمارات.",
     },
     faq: [
       {
@@ -97,7 +97,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     category: "beds",
     name: { en: "Beds & bedroom", ar: "الأسرّة وغرف النوم" },
     h1: { en: "Beds made in Dubai", ar: "أسرّة تُصنع في دبي" },
-    title: { en: "Beds in Dubai: Upholstered & Wooden Beds, Made to Order", ar: "أسرّة في دبي: أسرّة منجّدة وخشبية حسب الطلب" },
+    title: { en: "Beds in Dubai: Upholstered & Wooden Beds, Made to Order", ar: "غرف نوم وأسرّة تفصيل في دبي: منجّدة وخشبية" },
     description: {
       en: "Upholstered, walnut, oak and storage beds made in our Dubai factory in your size and fabric. Free delivery and installation across the UAE over AED 5,000.",
       ar: "أسرّة منجّدة ومن خشب الجوز والبلوط وأسرّة بتخزين تُصنع في مصنعنا في دبي بمقاسك وقماشك. توصيل وتركيب مجاني في الإمارات فوق 5,000 درهم.",
@@ -126,27 +126,27 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   {
     slug: "tv-walls",
     category: "media",
-    name: { en: "TV & media walls", ar: "جدران التلفاز" },
-    h1: { en: "TV walls made in Dubai", ar: "جدران تلفاز تُصنع في دبي" },
-    title: { en: "TV Walls & Media Units in Dubai, Custom Made", ar: "جدران تلفاز ووحدات ميديا في دبي حسب الطلب" },
+    name: { en: "TV & media walls", ar: "جدران التلفزيون" },
+    h1: { en: "TV walls made in Dubai", ar: "جدران تلفزيون تُصنع في دبي" },
+    title: { en: "TV Walls & Media Units in Dubai, Custom Made", ar: "جدران وديكورات تلفزيون في دبي تفصيل حسب الطلب" },
     description: {
       en: "Custom TV walls, media units and fireplace walls in walnut, oak, lacquer and concrete-look finishes, measured, made and installed by our Dubai team.",
-      ar: "جدران تلفاز ووحدات ميديا وجدران مدفأة بتشطيبات الجوز والبلوط واللاكيه ومظهر الخرسانة، يقيسها ويصنعها ويركّبها فريقنا في دبي.",
+      ar: "جدران تلفزيون ووحدات ميديا وجدران مدفأة بتشطيبات الجوز والبلوط واللاكيه ومظهر الخرسانة، يقيسها ويصنعها ويركّبها فريقنا في دبي.",
     },
     intro: {
-      en: "A TV wall is built for one room, so we measure yours first. Our Dubai factory makes media units, panelled walls in walnut and oak, lacquered and concrete-look finishes, and fireplace walls, with cable routing, lighting and storage planned into the design. Our own team installs everything. TV walls usually take 3 to 5 weeks after we measure.",
-      ar: "جدار التلفاز يُصنع لغرفة واحدة، لذلك نقيس غرفتك أولاً. يصنع مصنعنا في دبي وحدات الميديا والجدران المكسوّة بالجوز والبلوط والتشطيبات اللامعة وبمظهر الخرسانة وجدران المدافئ، مع تمديد الكابلات والإضاءة والتخزين ضمن التصميم. فريقنا يركّب كل شيء. تستغرق جدران التلفاز عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
+      en: "A TV wall is built for one room, so we measure yours first. Our Dubai factory makes media units, panelled walls in walnut and oak, lacquered and concrete-look finishes, and fireplace walls, with cable routing, lighting and storage planned into the design. Our own team installs everything. Each design shows its own lead time; a wall built to your measurements usually takes 3 to 5 weeks after we measure.",
+      ar: "جدار التلفزيون يُصنع لغرفة واحدة، لذلك نقيس غرفتك أولاً. يصنع مصنعنا في دبي وحدات الميديا والجدران المكسوّة بالجوز والبلوط والتشطيبات اللامعة وبمظهر الخرسانة وجدران المدافئ، مع تمديد الكابلات والإضاءة والتخزين ضمن التصميم. فريقنا يركّب كل شيء. يظهر لكل تصميم موعد تجهيزه، أما الجدار المصنوع بمقاساتك فيستغرق عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
     },
     faq: [
       {
-        q: { en: "Do you measure before making a TV wall?", ar: "هل تأخذون القياسات قبل صنع جدار التلفاز؟" },
+        q: { en: "Do you measure before making a TV wall?", ar: "هل تأخذون القياسات قبل صنع جدار التلفزيون؟" },
         a: {
           en: "Yes. We visit, measure the wall and confirm the design with you before production, then our team installs it.",
           ar: "نعم. نزورك ونقيس الجدار ونؤكد التصميم معك قبل التصنيع، ثم يركّبه فريقنا.",
         },
       },
       {
-        q: { en: "Can the TV wall hide cables and include lighting?", ar: "هل يمكن أن يخفي جدار التلفاز الكابلات ويتضمن إضاءة؟" },
+        q: { en: "Can the TV wall hide cables and include lighting?", ar: "هل يمكن أن يخفي جدار التلفزيون الكابلات ويتضمن إضاءة؟" },
         a: {
           en: "Yes. Cable routing, LED lighting and storage can be planned into the design around your screen size.",
           ar: "نعم. يمكن تخطيط تمديد الكابلات وإضاءة LED والتخزين ضمن التصميم حسب مقاس شاشتك.",
@@ -159,21 +159,21 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     category: "storage",
     name: { en: "Wardrobes & storage", ar: "الخزائن والتخزين" },
     h1: { en: "Wardrobes made in Dubai", ar: "خزائن تُصنع في دبي" },
-    title: { en: "Fitted Wardrobes & Walk-in Closets in Dubai", ar: "خزائن مدمجة وغرف ملابس في دبي" },
+    title: { en: "Fitted Wardrobes & Walk-in Closets in Dubai", ar: "خزائن ملابس وكبتات تفصيل في دبي وغرف ملابس" },
     description: {
       en: "Fitted wardrobes, sliding-door wardrobes and walk-in closets made to measure in our Dubai factory and installed by our own team across the UAE.",
       ar: "خزائن مدمجة وخزائن بأبواب منزلقة وغرف ملابس تُصنع بالمقاس في مصنعنا في دبي ويركّبها فريقنا في جميع الإمارات.",
     },
     intro: {
-      en: "Fitted wardrobes, sliding-door wardrobes, walk-in closets and under-stair storage, made to measure in our Dubai factory. We measure your space, plan the shelves, hanging rails and drawers with you, and install everything ourselves. Wardrobes usually take 3 to 5 weeks after we measure.",
-      ar: "خزائن مدمجة وخزائن بأبواب منزلقة وغرف ملابس وتخزين تحت الدرج، تُصنع بالمقاس في مصنعنا في دبي. نقيس المساحة ونخطط الرفوف وقضبان التعليق والأدراج معك، ونركّب كل شيء بأنفسنا. تستغرق الخزائن عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
+      en: "Fitted wardrobes, sliding-door wardrobes, walk-in closets and under-stair storage, made to measure in our Dubai factory. We measure your space, plan the shelves, hanging rails and drawers with you, and install everything ourselves. Each design shows its own lead time; a wardrobe built to your measurements usually takes 3 to 5 weeks after we measure.",
+      ar: "خزائن مدمجة وخزائن بأبواب منزلقة وغرف ملابس وتخزين تحت الدرج، تُصنع بالمقاس في مصنعنا في دبي. نقيس المساحة ونخطط الرفوف وقضبان التعليق والأدراج معك، ونركّب كل شيء بأنفسنا. يظهر لكل تصميم موعد تجهيزه، أما الخزانة المصنوعة بمقاساتك فتستغرق عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
     },
     faq: [
       {
         q: { en: "How long does a fitted wardrobe take?", ar: "كم تستغرق الخزانة المدمجة؟" },
         a: {
-          en: "Usually 3 to 5 weeks after we measure, including installation by our own team.",
-          ar: "عادةً 3 إلى 5 أسابيع بعد أخذ القياسات، بما في ذلك التركيب من فريقنا.",
+          en: "A wardrobe built to your measurements usually takes 3 to 5 weeks after we measure, including installation by our own team. Ready designs show their lead time on the product page.",
+          ar: "الخزانة المصنوعة بمقاساتك تستغرق عادةً 3 إلى 5 أسابيع بعد أخذ القياسات، بما في ذلك التركيب من فريقنا. وتظهر مدة تجهيز التصاميم الجاهزة في صفحة كل منتج.",
         },
       },
       {
@@ -190,7 +190,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     category: "tables",
     name: { en: "Tables & vanities", ar: "الطاولات والتسريحات" },
     h1: { en: "Tables made in Dubai", ar: "طاولات تُصنع في دبي" },
-    title: { en: "Dining Tables, Coffee Tables & Vanities in Dubai", ar: "طاولات طعام وطاولات قهوة وتسريحات في دبي" },
+    title: { en: "Dining Tables, Coffee Tables & Vanities in Dubai", ar: "طاولات طعام وقهوة وتسريحات تفصيل في دبي" },
     description: {
       en: "Live-edge walnut dining tables, coffee tables, desks and vanities made to order in our Dubai factory. Delivered and installed across the UAE.",
       ar: "طاولات طعام من خشب الجوز بحافة طبيعية وطاولات قهوة ومكاتب وتسريحات تُصنع حسب الطلب في مصنعنا في دبي، مع التوصيل والتركيب في الإمارات.",
@@ -252,8 +252,8 @@ export const HOME_FAQ: QA[] = [
   {
     q: { en: "How long does delivery take?", ar: "كم يستغرق التوصيل؟" },
     a: {
-      en: "Most sofas, beds and tables are ready in 7–21 days; wardrobes and media walls take 3–5 weeks after we measure.",
-      ar: "معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفاز خلال 3–5 أسابيع بعد أخذ القياسات.",
+      en: "Each piece shows its own lead time. Most sofas, beds and tables are ready in 7–21 days; wardrobes and TV walls built to your measurements take 3–5 weeks after we measure.",
+      ar: "تظهر مدة تجهيز كل قطعة في صفحتها. معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفزيون المصنوعة بمقاساتك خلال 3–5 أسابيع بعد أخذ القياسات.",
     },
   },
   {
@@ -273,8 +273,8 @@ export const HOME_FAQ: QA[] = [
   {
     q: { en: "How can I pay?", ar: "ما طرق الدفع؟" },
     a: {
-      en: "Tabby (4 payments) or Tamara (3), interest-free, card, cash on delivery or bank transfer.",
-      ar: "تابي (4 دفعات) أو تمارا (3 دفعات) بدون فوائد، أو بالبطاقة، أو نقداً عند الاستلام، أو بالتحويل البنكي.",
+      en: "Cash on delivery, bank transfer, or interest-free instalments with Tabby (4 payments) or Tamara (3 payments).",
+      ar: "نقداً عند الاستلام، أو بالتحويل البنكي، أو بالتقسيط بدون فوائد مع تابي (4 دفعات) أو تمارا (3 دفعات).",
     },
   },
 ];
@@ -284,7 +284,7 @@ export const UPLOAD_FAQ: QA[] = [
     q: { en: "Can you really make any piece?", ar: "هل يمكنكم صنع أي قطعة فعلاً؟" },
     a: {
       en: "Most sofas, armchairs, beds, TV walls, wardrobes, tables and joinery, yes. If something in your photo can’t be made exactly as shown, we tell you straight away and suggest the closest option.",
-      ar: "معظم الكنب والكراسي والأسرّة وجدران التلفاز والخزائن والطاولات وأعمال النجارة، نعم. وإن تعذّر صنع شيء في صورتك كما هو تماماً، نخبرك فوراً ونقترح أقرب خيار.",
+      ar: "معظم الكنب والكراسي والأسرّة وجدران التلفزيون والخزائن والطاولات وأعمال النجارة، نعم. وإن تعذّر صنع شيء في صورتك كما هو تماماً، نخبرك فوراً ونقترح أقرب خيار.",
     },
   },
   {
@@ -297,8 +297,8 @@ export const UPLOAD_FAQ: QA[] = [
   {
     q: { en: "How long does it take?", ar: "كم تستغرق؟" },
     a: {
-      en: "Most sofas, beds and tables are ready in 7–21 days; wardrobes and media walls take 3–5 weeks after we measure. Everything is made here, so there is no shipping from abroad.",
-      ar: "معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفاز خلال 3–5 أسابيع بعد أخذ القياسات. كل شيء يُصنع هنا، فلا شحن من الخارج.",
+      en: "Most sofas, beds and tables are ready in 7–21 days; wardrobes and TV walls built to your measurements take 3–5 weeks after we measure. Everything is made here, so there is no shipping from abroad.",
+      ar: "معظم الكنب والأسرّة والطاولات جاهزة خلال 7–21 يوماً، والخزائن وجدران التلفزيون المصنوعة بمقاساتك خلال 3–5 أسابيع بعد أخذ القياسات. كل شيء يُصنع هنا، فلا شحن من الخارج.",
     },
   },
   {

@@ -197,7 +197,7 @@ const dict = {
     title: ["Built on execution", "مبنية على التنفيذ"],
     sub: [
       "TANFEEZ Aamal Technical Contracting LLC was founded in 2021 in Dubai Investment Park. In a few short years we have earned the trust of global brands through one simple principle: honesty and quality service.",
-      "تأسست تنفيذ لأعمال المقاولات الفنية ذ.م.م عام 2021 في مجمع دبي للاستثمار. وخلال سنوات قليلة كسبنا ثقة علامات عالمية بمبدأ بسيط: الأمانة وجودة الخدمة.",
+      "تأسست تنفيذ أعمال للمقاولات الفنية ذ.م.م عام 2021 في مجمع دبي للاستثمار. وخلال سنوات قليلة كسبنا ثقة علامات عالمية بمبدأ بسيط: الأمانة وجودة الخدمة.",
     ],
     meaning: ["Our name means execution", "اسمنا هو ما نقوم به"],
     mission: ["Mission", "رسالتنا"],
@@ -276,7 +276,7 @@ const dict = {
     search: ["What can we help you find?", "عمّ تبحث؟"],
     menu: ["Menu", "القائمة"],
     heroSerif: ["Made in Dubai, made for you", "صُنع في دبي، صُنع لك"],
-    heroTitle: ["Furniture & interiors, beautifully executed", "أثاث وتصاميم داخلية، منفّذة بإتقان"],
+    heroTitle: ["Custom furniture & interiors, beautifully executed", "أثاث تفصيل وتصاميم داخلية، منفّذة بإتقان"],
     heroShop: ["Shop the collection", "تسوّق المجموعة"],
     heroProject: ["Start a project", "ابدأ مشروعك"],
     lookingFor: ["What are you looking for?", "عمّ تبحث؟"],
@@ -344,8 +344,17 @@ export function t(lang: Lang, key: TKey, vars?: Record<string, string | number>)
   const entry = (dict[s] as Record<string, readonly [string, string]>)[k];
   let out = entry ? entry[lang === "ar" ? 1 : 0] : key;
   if (vars) for (const [vk, vv] of Object.entries(vars)) out = out.replace(`{${vk}}`, String(vv));
-  return out;
+  return lang === "ar" ? arabicDays(out) : out;
 }
+
+/** Arabic counts agree with the number: "7 أيام", "14 يوماً", "يومين" (not "7 يوم"). */
+const arabicDays = (s: string) =>
+  s.replace(/(\d+) يوم(?![\u0600-\u06FF])/g, (_, d: string) => {
+    const n = Number(d);
+    if (n === 1) return "يوم واحد";
+    if (n === 2) return "يومين";
+    return n <= 10 ? `${d} أيام` : `${d} يوماً`;
+  });
 
 export const tx = (v: L10n | undefined, lang: Lang) => (v ? v[lang] || v.en : "");
 
@@ -371,7 +380,7 @@ export const CATEGORY_SHORT: Record<string, [string, string]> = {
   sofas: ["Sofas", "الكنب"],
   armchairs: ["Armchairs", "الكراسي"],
   beds: ["Beds", "الأسرّة"],
-  media: ["Media walls", "التلفاز"],
+  media: ["Media walls", "التلفزيون"],
   storage: ["Wardrobes", "الخزائن"],
   tables: ["Tables", "الطاولات"],
   joinery: ["Joinery", "النجارة"],

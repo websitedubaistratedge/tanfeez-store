@@ -23,7 +23,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   // A filtered shop is the same list as its category page: point search engines there.
   if (landing && !q && w !== "1") {
     const page = await pageMeta({ path: `/furniture/${landing.slug}`, title: landing.title, description: landing.description });
-    return { ...meta, title: page.title, description: page.description, alternates: page.alternates };
+    return { ...meta, title: page.title, description: page.description, alternates: page.alternates, openGraph: page.openGraph, twitter: page.twitter };
   }
   return meta;
 }

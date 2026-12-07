@@ -1,4 +1,4 @@
-import { Categories, Clients, QuickShop, Collections, Faq, HelpCTA, Hero, Spotlight } from "@/components/home/Home";
+import { Categories, Clients, QuickShop, Collections, Faq, HelpCTA, Hero, Intro, Spotlight } from "@/components/home/Home";
 import { getHomeCategories, getHomeProducts, getLooks } from "@/lib/data";
 import { getLang } from "@/lib/lang";
 import { hasImage } from "@/lib/assets";
@@ -14,7 +14,7 @@ export const generateMetadata = (): Promise<Metadata> =>
   pageMeta({
     path: "/",
     absoluteTitle: true,
-    title: { en: "Custom Furniture in Dubai, Made in Our Factory | TANFEEZ", ar: "أثاث حسب الطلب في دبي من مصنعنا | تنفيذ TANFEEZ" },
+    title: { en: "Custom Furniture in Dubai: Sofas, Beds & TV Walls | TANFEEZ", ar: "أثاث تفصيل في دبي: كنب وغرف نوم وخزائن من مصنعنا | تنفيذ" },
     description: {
       en: "Sofas, beds, TV walls, wardrobes and tables made to order in our Dubai factory. Free UAE delivery and installation over AED 5,000. Pay in 4 with Tabby.",
       ar: "كنب وأسرّة وجدران تلفزيون وخزائن وطاولات تُصنع حسب الطلب في مصنعنا في دبي. توصيل وتركيب مجاني في الإمارات فوق 5,000 درهم. قسّطها على 4 مع تابي.",
@@ -58,6 +58,7 @@ export default async function Home() {
       <ShopTheLook looks={resolveLooks(products, looks).filter((l) => l.home)} />
       <Spotlight products={pickMany(["velluto-tufted-sofa", "blush-couture-bed", "live-edge-walnut-table", "wingback-chesterfield-chair", "ember-fireplace-wall"])} />
       <Collections groups={groups} />
+      <Intro />
       <Clients />
       <HelpCTA />
       <Faq />

@@ -2,7 +2,7 @@
 
 import { categoryHref } from "@/lib/seo-content";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Check, Clock, Heart, ImagePlus, Minus, Plus, Ruler, ShieldCheck, Truck } from "lucide-react";
@@ -119,7 +119,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
   const specs = [
     { id: "details", title: t("shop.details"), body: tx(p.description, lang) },
     { id: "materials", title: t("shop.materials"), body: tx(p.materials, lang) },
-    { id: "dimensions", title: t("shop.dimensions"), body: p.dimensions },
+    { id: "dimensions", title: t("shop.dimensions"), body: lang === "ar" ? p.dimensions.replace(/\bcm\b/g, "سم") : p.dimensions },
     { id: "delivery", title: t("shop.delivery"), body: t("shop.deliveryD") },
   ];
 
@@ -164,7 +164,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
                     <Image src={src} alt={tx(p.name, lang)} fill priority={i === 0} sizes="100vw" className={studio(src) ? "object-contain" : "object-cover"} style={focus(src)} />
                     {!studio(src) && (
                       <span className="absolute start-4 top-4 bg-white/90 px-2.5 py-1 text-[0.7rem]">
-                        {roomTitle(src) ? `${lang === "ar" ? "في الغرفة" : "In the room"} · ${roomTitle(src)}` : lang === "ar" ? "صورة من مشروع منفّذ" : "As delivered to a client"}
+                        {roomTitle(src) ? `${lang === "ar" ? "في الغرفة" : "In the room"} · ${roomTitle(src)}` : lang === "ar" ? "في غرفة" : "In a room"}
                       </span>
                     )}
                   </div>
@@ -227,7 +227,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
                   </AnimatePresence>
                   {img > 0 && !studio(gallery[img]) && (
                     <span className="absolute start-4 top-4 bg-white/90 px-2.5 py-1 text-[0.72rem]">
-                      {roomTitle(gallery[img]) ? `${lang === "ar" ? "في الغرفة" : "In the room"} · ${roomTitle(gallery[img])}` : lang === "ar" ? "صورة من مشروع منفّذ" : "As delivered to a client"}
+                      {roomTitle(gallery[img]) ? `${lang === "ar" ? "في الغرفة" : "In the room"} · ${roomTitle(gallery[img])}` : lang === "ar" ? "في غرفة" : "In a room"}
                     </span>
                   )}
                   {/* Your chosen finish, as a fabric chip */}
@@ -379,7 +379,7 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
           </div>
           <dl className="grid content-start gap-x-10 sm:grid-cols-2 lg:col-span-6">
             {[
-              [t("shop.dimensions"), p.dimensions],
+              [t("shop.dimensions"), lang === "ar" ? p.dimensions.replace(/\bcm\b/g, "سم") : p.dimensions],
               [t("shop.materials"), tx(p.materials, lang)],
               [lang === "ar" ? "الألوان المتوفرة" : "Available in", (photographedColours(p, cat).map((c) => tx(c.name, lang)).join(", ") || p.finishes.map((f) => tx(f.name, lang)).join(", ")) || "—"],
               [t("shop.size"), p.sizes.join(" · ") || "—"],

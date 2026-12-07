@@ -6,9 +6,10 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter-tight", display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
-const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-plex-ar", display: "swap" });
+// Not preloaded: English pages (most visits) never use it; Arabic pages fetch it as they render.
+const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-plex-ar", display: "swap", preload: false });
 // Montserrat is kept only for the TANFEEZ wordmark, to match the logo lettering.
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["800", "900"], variable: "--font-montserrat", display: "swap" });
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["800", "900"], variable: "--font-montserrat", display: "swap", preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://tanfeez.me"),
     applicationName: "TANFEEZ",
     title: {
-      default: ar ? "أثاث حسب الطلب في دبي من مصنعنا | تنفيذ TANFEEZ" : "Custom Furniture in Dubai, Made in Our Factory | TANFEEZ",
+      default: ar ? "أثاث تفصيل في دبي: كنب وغرف نوم وخزائن من مصنعنا | تنفيذ" : "Custom Furniture in Dubai: Sofas, Beds & TV Walls | TANFEEZ",
       template: ar ? "%s | تنفيذ TANFEEZ" : "%s | TANFEEZ",
     },
     description: ar

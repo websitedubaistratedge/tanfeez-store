@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LangLink";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Briefcase, FileText, Home, LayoutGrid, Menu, ShoppingBag, Sparkles, Wrench } from "lucide-react";

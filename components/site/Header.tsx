@@ -1,7 +1,8 @@
 "use client";
 
 import { categoryHref } from "@/lib/seo-content";
-import Link from "next/link";
+import { langPath } from "@/lib/lang-path";
+import Link from "@/components/ui/LangLink";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState, useTransition, useId } from "react";
@@ -94,7 +95,7 @@ const CATS = [
   { slug: "sofas", en: "Sofas & lounge", ar: "الكنب والجلسات" },
   { slug: "armchairs", en: "Armchairs", ar: "الكراسي المنفردة" },
   { slug: "beds", en: "Beds", ar: "الأسرّة" },
-  { slug: "media", en: "TV & media walls", ar: "جدران التلفاز" },
+  { slug: "media", en: "TV & media walls", ar: "جدران التلفزيون" },
   { slug: "storage", en: "Wardrobes & storage", ar: "الخزائن" },
   { slug: "tables", en: "Tables & vanities", ar: "الطاولات والتسريحات" },
   { slug: "joinery", en: "Stairs, doors & joinery", ar: "السلالم والأبواب والنجارة" },
@@ -124,26 +125,33 @@ const SUBMENUS: Record<SubId, { title: NavLink; links: NavLink[]; all: NavLink }
 export function LangToggle({ className }: { className?: string }) {
   const { lang, t } = useSite();
   const router = useRouter();
+  const path = usePathname();
   const [pending, start] = useTransition();
+  const to = lang === "en" ? "ar" : "en";
+  // A real link to the other language's address, so search engines find both versions.
+  const href = langPath(path || "/", to);
   return (
-    <button
-      onClick={() =>
+    <a
+      href={href}
+      hrefLang={to}
+      lang={to}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
         start(async () => {
-          await setLang(lang === "en" ? "ar" : "en");
-          // An address with ?lang= (from search results) would keep the old language: drop it.
+          await setLang(to);
+          // Same page, same filters, in the other language.
           const url = new URL(window.location.href);
-          if (url.searchParams.has("lang")) {
-            url.searchParams.delete("lang");
-            router.replace(url.pathname + url.search + url.hash, { scroll: false });
-          }
+          url.searchParams.delete("lang");
+          router.replace(langPath(url.pathname + url.search + url.hash, to), { scroll: false });
           router.refresh();
-        })
-      }
+        });
+      }}
       className={clsx("text-[0.85rem] transition-opacity hover:opacity-60", pending && "opacity-40", className)}
-      aria-label="Switch language"
+      aria-label={lang === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية"}
     >
       <span className={lang === "en" ? "font-[family-name:var(--font-plex-ar)]" : ""}>{t("common.lang")}</span>
-    </button>
+    </a>
   );
 }
 

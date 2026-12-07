@@ -171,7 +171,7 @@ export async function submitQuote(fd: FormData): Promise<{ ok: true; number: str
   const files: string[] = [];
   for (const f of fd.getAll("files").slice(0, 5)) {
     if (f instanceof File) {
-      const url = await saveUpload(f);
+      const url = await saveUpload(f, 10, true);
       if (url) files.push(url);
     }
   }
@@ -229,7 +229,7 @@ export async function submitPhoto(
 
   const files: string[] = [];
   for (const f of photos) {
-    const url = await saveUpload(f);
+    const url = await saveUpload(f, 10, true);
     if (url) files.push(url);
   }
   // Photos were chosen but none could be stored, and there is no link to go on: let the customer retry.

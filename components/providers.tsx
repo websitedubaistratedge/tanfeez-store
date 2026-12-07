@@ -63,3 +63,8 @@ export function useSite() {
   if (!c) throw new Error("useSite outside SiteProvider");
   return c;
 }
+
+/** The page language, or English outside the shop's provider (e.g. the root 404 page). */
+export function usePageLang(): Lang {
+  return useContext(SiteCtx)?.lang ?? "en";
+}
