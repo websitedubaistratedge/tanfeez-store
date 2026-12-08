@@ -14,7 +14,7 @@ export const generateMetadata = (): Promise<Metadata> =>
   pageMeta({
     path: "/",
     absoluteTitle: true,
-    title: { en: "Custom Furniture in Dubai: Sofas, Beds & TV Walls | TANFEEZ", ar: "أثاث تفصيل في دبي: كنب وغرف نوم وخزائن من مصنعنا | تنفيذ" },
+    title: { en: "Furniture Factory in Dubai: Custom Sofas, Beds & TV Walls | TANFEEZ", ar: "مصنع أثاث في دبي: تفصيل كنب وغرف نوم وخزائن | تنفيذ" },
     description: {
       en: "Sofas, beds, TV walls, wardrobes and tables made to order in our Dubai factory. Free UAE delivery and installation over AED 5,000. Pay in 4 with Tabby.",
       ar: "كنب وأسرّة وجدران تلفزيون وخزائن وطاولات تُصنع حسب الطلب في مصنعنا في دبي. توصيل وتركيب مجاني في الإمارات فوق 5,000 درهم. قسّطها على 4 مع تابي.",

@@ -55,7 +55,7 @@ export default async function FurniturePage({ params }: Props) {
         page={page}
         products={products}
         others={others}
-        projects={[...projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4).map((p) => ({ slug: p.slug, client: p.client, title: p.title, location: p.location }))}
+        projects={[...page.projects.map((s) => projects.find((p) => p.slug === s)), ...projects.filter((p) => p.featured)].filter((p, i, l): p is NonNullable<typeof p> => !!p && l.indexOf(p) === i).slice(0, 4).map((p) => ({ slug: p.slug, client: p.client, title: p.title, location: p.location }))}
       />
     </>
   );

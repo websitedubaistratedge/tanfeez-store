@@ -76,6 +76,7 @@ export function siteGraph(s: Settings, lang: Lang, pay: { tabby: boolean; tamara
           "Upholstered beds",
           "TV walls and media units",
           "Fitted wardrobes",
+          "Kitchens and built-in joinery",
           "Joinery",
           "Interior fit-out",
           "Retail fit-out",

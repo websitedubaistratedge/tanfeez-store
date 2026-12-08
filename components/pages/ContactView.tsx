@@ -89,7 +89,7 @@ export function ContactView() {
       <Reveal className="mx-auto max-w-[1440px] px-5 pb-24 md:px-10">
         <div className="relative h-[420px] overflow-hidden bg-plate">
           <iframe
-            title={lang === "ar" ? "موقع ورشة تنفيذ" : "TANFEEZ workshop location"}
+            title={lang === "ar" ? "موقع مصنع تنفيذ" : "TANFEEZ factory location"}
             src="https://maps.google.com/maps?q=Dubai%20Investment%20Park%202&z=14&output=embed"
             className="h-full w-full grayscale"
             loading="lazy"

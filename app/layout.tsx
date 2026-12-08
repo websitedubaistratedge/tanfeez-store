@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://tanfeez.me"),
     applicationName: "TANFEEZ",
     title: {
-      default: ar ? "أثاث تفصيل في دبي: كنب وغرف نوم وخزائن من مصنعنا | تنفيذ" : "Custom Furniture in Dubai: Sofas, Beds & TV Walls | TANFEEZ",
+      default: ar ? "مصنع أثاث في دبي: تفصيل كنب وغرف نوم وخزائن | تنفيذ" : "Furniture Factory in Dubai: Custom Sofas, Beds & TV Walls | TANFEEZ",
       template: ar ? "%s | تنفيذ TANFEEZ" : "%s | TANFEEZ",
     },
     description: ar

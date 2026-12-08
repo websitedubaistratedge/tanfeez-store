@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { BUSINESS_CATEGORIES, getHomeCategories, getHomeProducts } from "@/lib/data";
 import { ShopView } from "@/components/shop/ShopView";
-import { pageMeta } from "@/lib/seo";
+import { langPath, pageMeta } from "@/lib/seo";
+import { getLang } from "@/lib/lang";
 import { landingFor } from "@/lib/seo-content";
 
 type Search = { c?: string; q?: string; w?: string };
@@ -31,7 +32,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Search> }) {
   const { c, q, w } = await searchParams;
   // Retail and commercial pieces live under For business.
-  if (c && BUSINESS_CATEGORIES.has(c)) redirect("/business#pieces");
+  if (c && BUSINESS_CATEGORIES.has(c)) redirect(langPath("/business#pieces", await getLang()));
   const [products, categories] = await Promise.all([getHomeProducts(), getHomeCategories()]);
   // Category tiles use the first product's (studio) image of that category when available.
   const cats = categories.map((cat) => ({ ...cat, image: products.find((p) => p.category === cat.slug)?.images[0] ?? cat.image }));

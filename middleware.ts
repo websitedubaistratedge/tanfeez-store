@@ -30,7 +30,11 @@ export function middleware(req: NextRequest) {
   if (pageLoad && req.cookies.get("lang")?.value === "ar") {
     const to = url.clone();
     to.searchParams.set("lang", "ar");
-    return NextResponse.redirect(to, 307);
+    const res = NextResponse.redirect(to, 307);
+    // Depends on this visitor's cookie: never cache it for anyone else (or for search engines).
+    res.headers.set("Cache-Control", "private, no-store");
+    res.headers.set("Vary", "Cookie");
+    return res;
   }
   return NextResponse.next();
 }

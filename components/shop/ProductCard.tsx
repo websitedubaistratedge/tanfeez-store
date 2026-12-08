@@ -18,7 +18,7 @@ export function materialTags(p: Product, lang: "en" | "ar") {
   return tx(p.materials, lang)
     .split(/[,،]/)
     .map((x) => {
-      const words = x.trim().split(/\s+/).slice(0, 2);
+      const words = x.trim().split(/\s+/).slice(0, 3);
       while (words.length > 1 && /^(or|and|with|in|of|&|أو|و|مع|من|في)$/i.test(words[words.length - 1])) words.pop();
       return words.join(" ");
     })
@@ -77,7 +77,7 @@ export function ProductCard({ product: p, priority = false, sizes }: { product: 
       <div className="pointer-events-none absolute start-2 top-2 flex flex-wrap gap-1.5 md:start-3 md:top-3">
         {p.isNew && <Tag>{t("shop.new")}</Tag>}
         {showPrices && p.salePrice && <Tag>−{Math.round((1 - p.salePrice / p.price) * 100)}%</Tag>}
-        {p.featured && !p.isNew && !p.salePrice && <Tag>{lang === "ar" ? "الأكثر طلباً" : "Bestseller"}</Tag>}
+        {p.featured && !p.isNew && !p.salePrice && <Tag>{lang === "ar" ? "مختارة" : "Featured"}</Tag>}
       </div>
 
       {/* Wishlist */}

@@ -257,7 +257,7 @@ function CategoryTile({ c, cover, count, big = false, priority = false }: { c: C
         <div>
           <p className={clsx("font-display font-semibold leading-tight tracking-[-0.02em]", big ? "text-[clamp(0.88rem,1.36vw,1.22rem)]" : "text-[1.05rem]")}>{tx(c.name, lang)}</p>
           <p className="mt-0.5 text-[0.76rem] text-muted">
-            {count} {lang === "ar" ? "قطعة" : count === 1 ? "piece" : "pieces"}
+            {count} {lang === "ar" ? (count >= 3 && count <= 10 ? "قطع" : "قطعة") : count === 1 ? "piece" : "pieces"}
           </p>
         </div>
         <span className="flex h-8 w-0 items-center justify-center overflow-hidden rounded-full bg-ink text-white opacity-0 transition-all duration-500 group-hover:w-8 group-hover:opacity-100">
@@ -717,6 +717,20 @@ export function ProjectsShowcase({ projects }: { projects: Project[] }) {
 
 /* ───────────────────────── Clients ───────────────────────── */
 const CLIENTS = ["Galeries Lafayette", "Harvey Nichols", "VOX Cinemas", "Corneliani", "Pal Zileri", "Peserico", "Drykorn", "Pellini", "L'Étrange", "Vilhelm Parfumerie", "The Art of Shaving"];
+/** Each client's case study, so the names lead to the work. */
+const CLIENT_PROJECT: Record<string, string> = {
+  "Galeries Lafayette": "galeries-lafayette-outlet",
+  "Harvey Nichols": "harvey-nichols-fashion-kids",
+  "VOX Cinemas": "vox-cinema-theatre",
+  Corneliani: "corneliani",
+  "Pal Zileri": "pal-zileri",
+  Peserico: "peserico",
+  Drykorn: "drykorn",
+  Pellini: "pellini",
+  "L'Étrange": "letrange",
+  "Vilhelm Parfumerie": "vilhelm-parfumerie",
+  "The Art of Shaving": "the-art-of-shaving",
+};
 export function Clients() {
   const { t } = useSite();
   return (
@@ -740,7 +754,7 @@ export function Clients() {
         <ul className="grid grid-cols-3 gap-x-4 gap-y-4 text-center lg:grid-cols-6" dir="ltr">
           {CLIENTS.map((c, i) => (
             <Reveal as="li" key={c} delay={(i % 6) * 0.04} className="font-serif text-[1rem] leading-tight text-ink/55 transition-colors hover:text-ink md:text-[1.4rem]">
-              {c}
+              {CLIENT_PROJECT[c] ? <Link href={`/projects/${CLIENT_PROJECT[c]}`}>{c}</Link> : c}
             </Reveal>
           ))}
         </ul>

@@ -30,7 +30,7 @@ export function terms(ar: boolean, s: Store): LegalDoc {
           id: "products",
           title: "المنتجات والأسعار",
           body: [
-            "تُصنع كثير من قطعنا يدوياً في ورشتنا في دبي من مواد طبيعية مثل الخشب والجلد والأقمشة، لذا قد تختلف الألوان والعروق قليلاً عن الصور. يسعدنا إرسال عينات الأقمشة مجاناً قبل الطلب.",
+            "تُصنع كثير من قطعنا يدوياً في مصنعنا في دبي من مواد طبيعية مثل الخشب والجلد والأقمشة، لذا قد تختلف الألوان والعروق قليلاً عن الصور. يسعدنا إرسال عينات الأقمشة مجاناً قبل الطلب.",
             "جميع الأسعار بالدرهم الإماراتي وتشمل ضريبة القيمة المضافة 5%. إذا ظهر خطأ واضح في السعر، سنتواصل معك قبل تأكيد الطلب ويمكنك الإلغاء دون أي رسوم.",
           ],
         },
@@ -103,7 +103,7 @@ export function terms(ar: boolean, s: Store): LegalDoc {
         id: "products",
         title: "Products and prices",
         body: [
-          "Many of our pieces are handmade in our Dubai workshop from natural materials such as wood, leather and fabric, so colours and grain can vary slightly from the photos. We're happy to send free fabric samples before you order.",
+          "Many of our pieces are handmade in our Dubai factory from natural materials such as wood, leather and fabric, so colours and grain can vary slightly from the photos. We're happy to send free fabric samples before you order.",
           "All prices are in UAE dirhams and include 5% VAT. If there is an obvious pricing error, we'll contact you before confirming your order and you can cancel at no cost.",
         ],
       },

@@ -69,7 +69,7 @@ export function CategoryLanding({ page, products, others, projects }: { page: Ca
   const free = (settings.freeDeliveryOver || 5000).toLocaleString("en-US");
   return (
     <>
-      <PageHero eyebrow={page.name[lang]} title={[page.h1[lang]]} sub={page.description[lang]} back={{ href: "/shop", label: c.shop }} />
+      <PageHero eyebrow={page.name[lang]} title={page.h1[lang].split(/(?<=:)\s+/)} sub={page.description[lang]} back={{ href: "/shop", label: c.shop }} />
 
       <section className="pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">

@@ -28,7 +28,7 @@ export async function GET() {
     "",
     "## Key facts",
     "",
-    "- What: made-to-order furniture (sofas, L-shaped and modular sofas, armchairs, beds, TV and media walls, fitted wardrobes, dining and coffee tables, vanities, stairs, doors and joinery) and interior fit-out.",
+    "- What: made-to-order furniture (sofas, L-shaped and modular sofas, armchairs, beds, TV and media walls, fitted wardrobes, kitchens and built-in joinery, dining and coffee tables, vanities, stairs and doors) and interior fit-out.",
     "- Where it is made: TANFEEZ's own factory in Dubai Investment Park 2, Dubai. Pieces are made here, so there is no wait for shipping from abroad.",
     "- Lead times: each product page shows its own lead time. Most sofas, beds and tables are ready in 7 to 21 days; wardrobes and TV walls built to the customer's measurements take 3 to 5 weeks after measuring.",
     "- Customisation: size, fabric (bouclé, linen blend, performance velvet, full-grain leather) and colour can be chosen; free fabric samples are available.",

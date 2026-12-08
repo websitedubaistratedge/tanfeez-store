@@ -3,7 +3,7 @@
 import { categoryHref } from "@/lib/seo-content";
 import { langPath } from "@/lib/lang-path";
 import Link from "@/components/ui/LangLink";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState, useTransition, useId } from "react";
 import { ArrowLeft, Building2, ChevronRight, Heart, MapPin, Menu, Search, ShoppingBag, Sofa, UserRound, X, Phone } from "lucide-react";
@@ -126,10 +126,14 @@ export function LangToggle({ className }: { className?: string }) {
   const { lang, t } = useSite();
   const router = useRouter();
   const path = usePathname();
+  const params = useSearchParams();
   const [pending, start] = useTransition();
   const to = lang === "en" ? "ar" : "en";
-  // A real link to the other language's address, so search engines find both versions.
-  const href = langPath(path || "/", to);
+  // A real link to the other language's address (same filters), so search engines find both versions.
+  // English uses ?lang=en so it also works without JavaScript for a visitor whose cookie says Arabic.
+  const query = new URLSearchParams(params?.toString());
+  query.set("lang", to);
+  const href = `${path || "/"}?${query.toString()}`;
   return (
     <a
       href={href}
@@ -156,14 +160,14 @@ export function LangToggle({ className }: { className?: string }) {
 }
 
 function SearchField({ compact = false }: { compact?: boolean }) {
-  const { t } = useSite();
+  const { t, lang } = useSite();
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        router.push(`/shop${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`);
+        router.push(langPath(`/shop${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`, lang));
       }}
       className={clsx("group relative flex items-center border-b border-ink/30 transition-colors focus-within:border-ink", compact ? "w-52" : "w-72")}
     >

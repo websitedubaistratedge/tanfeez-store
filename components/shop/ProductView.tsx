@@ -381,11 +381,11 @@ export function ProductView({ product: p, related, category, rooms = [], colour 
             {[
               [t("shop.dimensions"), lang === "ar" ? p.dimensions.replace(/\bcm\b/g, "سم") : p.dimensions],
               [t("shop.materials"), tx(p.materials, lang)],
-              [lang === "ar" ? "الألوان المتوفرة" : "Available in", (photographedColours(p, cat).map((c) => tx(c.name, lang)).join(", ") || p.finishes.map((f) => tx(f.name, lang)).join(", ")) || "—"],
+              [lang === "ar" ? "الألوان المتوفرة" : "Available in", (photographedColours(p, cat).map((c) => tx(c.name, lang)).join(lang === "ar" ? "، " : ", ") || p.finishes.map((f) => tx(f.name, lang)).join(lang === "ar" ? "، " : ", ")) || "—"],
               [t("shop.size"), p.sizes.join(" · ") || "—"],
               [lang === "ar" ? "مدة التجهيز" : "Lead time", p.priceOnRequest ? t("shop.madeToOrder") : t("shop.leadTime", { n: p.leadTimeDays })],
               [lang === "ar" ? "الضمان" : "Warranty", t("shop.warranty")],
-              [lang === "ar" ? "بلد الصنع" : "Made in", lang === "ar" ? "ورشتنا، مجمع دبي للاستثمار" : "Our workshop, Dubai Investment Park"],
+              [lang === "ar" ? "بلد الصنع" : "Made in", lang === "ar" ? "مصنعنا، مجمع دبي للاستثمار 2" : "Our factory, Dubai Investment Park 2"],
               ["SKU", p.sku],
             ].map(([k, v], i) => (
               <Reveal key={k} delay={0.04 * i} className="border-t border-ink/10 py-4">

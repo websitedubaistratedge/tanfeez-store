@@ -28,14 +28,14 @@ const STEPS = {
     ["Brief & site visit", "Within 48 hours we're on site: measuring, photographing, and listening to how the space needs to perform."],
     ["Concept & 3D", "Moodboards, layouts and photoreal renders, so you sign off on exactly what you'll walk into."],
     ["Drawings & approvals", "Shop drawings, MEP coordination, and mall and authority approvals handled by our own team."],
-    ["Built in our workshop", "Joinery, upholstery and metalwork made in-house in Dubai, so quality and timeline stay in our hands."],
+    ["Built in our factory", "Joinery, upholstery and metalwork made in-house in Dubai, so quality and timeline stay in our hands."],
     ["Install & handover", "One crew installs, snags and hands over, then stays on call with maintenance contracts."],
   ],
   ar: [
     ["الموجز وزيارة الموقع", "خلال 48 ساعة نكون في الموقع: نقيس ونصوّر ونفهم كيف يجب أن تعمل المساحة."],
     ["التصور والتصميم ثلاثي الأبعاد", "لوحات إلهام ومخططات وتصاميم واقعية لتعتمد بالضبط ما ستراه."],
     ["الرسومات والموافقات", "رسومات تنفيذية وتنسيق التمديدات وموافقات المولات والجهات عبر فريقنا."],
-    ["التصنيع في ورشتنا", "نجارة وتنجيد وأعمال معدنية داخل ورشتنا في دبي، فتبقى الجودة والمواعيد بأيدينا."],
+    ["التصنيع في مصنعنا", "نجارة وتنجيد وأعمال معدنية داخل مصنعنا في دبي، فتبقى الجودة والمواعيد بأيدينا."],
     ["التركيب والتسليم", "فريق واحد يركّب ويسلّم دون ملاحظات، ويبقى متاحاً بعقود الصيانة."],
   ],
 };
@@ -59,7 +59,7 @@ export function BusinessView({ projects, pieces = [] }: { projects: Project[]; p
                 </h2>
               </div>
               <p className="max-w-md text-[0.95rem] text-muted">
-                {ar ? "أكشاك ومناضد استقبال ووحدات عرض نصنعها في ورشتنا في دبي بمقاسات مشروعك. اطلب عرض سعر لكل قطعة." : "Kiosks, reception counters and display walls built in our Dubai workshop to your site's measurements. Each is quoted to your project."}
+                {ar ? "أكشاك ومناضد استقبال ووحدات عرض نصنعها في مصنعنا في دبي بمقاسات مشروعك. اطلب عرض سعر لكل قطعة." : "Kiosks, reception counters and display walls built in our Dubai factory to your site's measurements. Each is quoted to your project."}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 lg:grid-cols-4">

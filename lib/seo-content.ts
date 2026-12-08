@@ -20,15 +20,18 @@ export type CategoryPage = {
   description: Pair;
   intro: Pair;
   faq: QA[];
+  /** Case studies to link, picked for what the factory made there (slugs from Projects). */
+  projects: string[];
 };
 
 export const CATEGORY_PAGES: CategoryPage[] = [
   {
     slug: "sofas",
+    projects: ["vox-cinema-theatre", "lafayette-gourmet", "lalique-tamer-beauty", "harvey-nichols-fashion-kids"],
     category: "sofas",
     name: { en: "Sofas & lounge", ar: "الكنب والجلسات" },
-    h1: { en: "Sofas made in Dubai", ar: "كنب يُصنع في دبي" },
-    title: { en: "Sofas in Dubai, Made to Order in Our Factory", ar: "كنب تفصيل في دبي: كنب زاوية وحرف L من مصنعنا" },
+    h1: { en: "Custom sofas made in Dubai: L-shaped, corner and modular", ar: "كنب تفصيل في دبي: كنب زاوية وحرف L ومودولار" },
+    title: { en: "Sofas in Dubai: L-Shaped, Corner & Custom Sofas", ar: "كنب تفصيل في دبي: كنب زاوية وحرف L من مصنعنا" },
     description: {
       en: "L-shaped, modular, channel and Chesterfield sofas made in our Dubai factory in the size, fabric and colour you choose. Delivered and installed across the UAE.",
       ar: "كنب على شكل L وكنب مودولار وتشيسترفيلد يُصنع في مصنعنا في دبي بالمقاس والقماش واللون الذي تختاره، مع التوصيل والتركيب في جميع الإمارات.",
@@ -63,6 +66,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "armchairs",
+    projects: ["vox-cinema-theatre", "corneliani", "lalique-tamer-beauty", "abu-al-abyad-accommodation"],
     category: "armchairs",
     name: { en: "Armchairs", ar: "الكراسي المنفردة" },
     h1: { en: "Armchairs made in Dubai", ar: "كراسٍ منفردة تُصنع في دبي" },
@@ -94,9 +98,10 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "beds",
+    projects: ["abu-al-abyad-accommodation", "treasure-island", "harvey-nichols-fashion-kids", "vox-cinema-theatre"],
     category: "beds",
     name: { en: "Beds & bedroom", ar: "الأسرّة وغرف النوم" },
-    h1: { en: "Beds made in Dubai", ar: "أسرّة تُصنع في دبي" },
+    h1: { en: "Custom beds made in Dubai", ar: "غرف نوم وأسرّة تفصيل في دبي" },
     title: { en: "Beds in Dubai: Upholstered & Wooden Beds, Made to Order", ar: "غرف نوم وأسرّة تفصيل في دبي: منجّدة وخشبية" },
     description: {
       en: "Upholstered, walnut, oak and storage beds made in our Dubai factory in your size and fabric. Free delivery and installation across the UAE over AED 5,000.",
@@ -125,6 +130,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "tv-walls",
+    projects: ["corneliani", "pal-zileri", "drykorn", "vilhelm-parfumerie"],
     category: "media",
     name: { en: "TV & media walls", ar: "جدران التلفزيون" },
     h1: { en: "TV walls made in Dubai", ar: "جدران تلفزيون تُصنع في دبي" },
@@ -134,15 +140,15 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       ar: "جدران تلفزيون ووحدات ميديا وجدران مدفأة بتشطيبات الجوز والبلوط واللاكيه ومظهر الخرسانة، يقيسها ويصنعها ويركّبها فريقنا في دبي.",
     },
     intro: {
-      en: "A TV wall is built for one room, so we measure yours first. Our Dubai factory makes media units, panelled walls in walnut and oak, lacquered and concrete-look finishes, and fireplace walls, with cable routing, lighting and storage planned into the design. Our own team installs everything. Each design shows its own lead time; a wall built to your measurements usually takes 3 to 5 weeks after we measure.",
-      ar: "جدار التلفزيون يُصنع لغرفة واحدة، لذلك نقيس غرفتك أولاً. يصنع مصنعنا في دبي وحدات الميديا والجدران المكسوّة بالجوز والبلوط والتشطيبات اللامعة وبمظهر الخرسانة وجدران المدافئ، مع تمديد الكابلات والإضاءة والتخزين ضمن التصميم. فريقنا يركّب كل شيء. يظهر لكل تصميم موعد تجهيزه، أما الجدار المصنوع بمقاساتك فيستغرق عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
+      en: "A made-to-measure TV wall is built for one room, so we measure yours first. Our Dubai factory makes media units, panelled walls in walnut and oak, lacquered and concrete-look finishes, and fireplace walls, with cable routing, lighting and storage planned into the design. Our own team installs everything. Each design shows its own lead time; a wall built to your measurements usually takes 3 to 5 weeks after we measure.",
+      ar: "جدار التلفزيون المصنوع بالمقاس يُصنع لغرفة واحدة، لذلك نقيس غرفتك أولاً. يصنع مصنعنا في دبي وحدات الميديا والجدران المكسوّة بالجوز والبلوط والتشطيبات اللامعة وبمظهر الخرسانة وجدران المدافئ، مع تمديد الكابلات والإضاءة والتخزين ضمن التصميم. فريقنا يركّب كل شيء. يظهر لكل تصميم موعد تجهيزه، أما الجدار المصنوع بمقاساتك فيستغرق عادةً 3 إلى 5 أسابيع بعد أخذ القياسات.",
     },
     faq: [
       {
         q: { en: "Do you measure before making a TV wall?", ar: "هل تأخذون القياسات قبل صنع جدار التلفزيون؟" },
         a: {
-          en: "Yes. We visit, measure the wall and confirm the design with you before production, then our team installs it.",
-          ar: "نعم. نزورك ونقيس الجدار ونؤكد التصميم معك قبل التصنيع، ثم يركّبه فريقنا.",
+          en: "Yes, for walls built to your measurements: we visit, measure and confirm the design with you before production, then our team installs it. Ready designs show their own lead time on the product page.",
+          ar: "نعم، للجدران المصنوعة بمقاساتك: نزورك ونقيس الجدار ونؤكد التصميم معك قبل التصنيع، ثم يركّبه فريقنا. التصاميم الجاهزة تعرض مدة تجهيزها في صفحتها.",
         },
       },
       {
@@ -156,9 +162,10 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "wardrobes",
+    projects: ["corneliani", "pal-zileri", "pellini", "harvey-nichols-fashion-kids"],
     category: "storage",
     name: { en: "Wardrobes & storage", ar: "الخزائن والتخزين" },
-    h1: { en: "Wardrobes made in Dubai", ar: "خزائن تُصنع في دبي" },
+    h1: { en: "Fitted wardrobes made to measure in Dubai", ar: "خزائن ملابس وكبتات تفصيل في دبي" },
     title: { en: "Fitted Wardrobes & Walk-in Closets in Dubai", ar: "خزائن ملابس وكبتات تفصيل في دبي وغرف ملابس" },
     description: {
       en: "Fitted wardrobes, sliding-door wardrobes and walk-in closets made to measure in our Dubai factory and installed by our own team across the UAE.",
@@ -187,6 +194,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "tables",
+    projects: ["corneliani", "peserico", "izu-brasserie", "home-of-scent"],
     category: "tables",
     name: { en: "Tables & vanities", ar: "الطاولات والتسريحات" },
     h1: { en: "Tables made in Dubai", ar: "طاولات تُصنع في دبي" },
@@ -211,6 +219,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
   {
     slug: "joinery",
+    projects: ["hovi-digital-lab", "the-scent-library", "pentagon-coffee", "moishi-kiosk"],
     category: "joinery",
     name: { en: "Stairs, doors & joinery", ar: "السلالم والأبواب والنجارة" },
     h1: { en: "Joinery made in Dubai", ar: "نجارة تُصنع في دبي" },
